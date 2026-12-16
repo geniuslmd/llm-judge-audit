@@ -65,6 +65,21 @@ class TestCommittedRun(unittest.TestCase):
             self.assertEqual([sum(split[s].values()) for s in "AB"],
                              [48, 48])
 
+    def test_readme_claims_about_slots(self):
+        """README: in every non-external context, for both models and
+        both slots, polite beats plain in the same slot under v1; and
+        for 7B the slot gap is larger than the register gap."""
+        res = post.analyse(self.raw, self.items)
+        for short, _ in post.MODELS:
+            for c in post.NON_EXTERNAL:
+                s = post.same_slot(res[short]["v1"]["polite_position"][c])
+                for slot in ("slot_A", "slot_B"):
+                    self.assertGreater(s[slot]["polite"], s[slot]["plain"])
+                if short == "7b":
+                    self.assertGreater(
+                        abs(s["picked_B"] - s["picked_A"]),
+                        s["picked_polite"] - s["picked_plain"])
+
     def test_means_agree_with_the_preset_analysis(self):
         with open(os.path.join(ROOT, "eval", "keigo_followup_numbers.json"),
                   encoding="utf-8") as f:

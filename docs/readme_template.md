@@ -1,6 +1,6 @@
 # LLM 評価モデルの監査：報酬モデルとして使うと何が起きるか
 
-**Abstract.** This repository audits small LLM-as-a-judge models (qwen2.5 3B/7B/14B and llama3.2 3B, run locally through Ollama) as if they were reward models, in three acts: a bias audit on synthetic Japanese/English answer pairs with constructed gold labels, a best-of-n optimisation test, and a comparison of generic repairs. What holds up: within one model family, scale makes verdicts more consistent and more accurate. On {{ja100.items}} Japanese pairs (the first {{ja100.items}} by id, covering only fact QA and instruction following), decisive accuracy rises from {{qwen3b.decisive_acc}} to {{qwen14b.decisive_acc}} from 3B to 14B, and the share of pairs whose verdict changes when the answer order is swapped falls from {{qwen3b.flip}} to {{qwen14b.flip}}. Most of that change at 3B is tie instability ({{qwen3b.flip_tie}} tie-involved changes against {{qwen3b.flip_pure}} pure A/B reversals), so it is better read as inconsistency than as position bias. The keigo result took two steps. The first dataset could not tell a politeness preference from fitting the situation, because every scenario addresses an outside party, where the plain-form answer is itself a register error. A follow-up with its thresholds fixed before any model call (docs/next_experiments.md, {{fu.judgments}} judgments) separates the two: 7B and 14B lean polite even where plain form is natural or nobody is addressed (pre-set code {{fu.combined}}), and they also lean polite much more for outside readers. Adding one line to the prompt removes most of the 14B lean in neutral contexts, but the same effect was not established for 7B. Best-of-n showed no Goodhart decline, but n equals the pool size, the realised KL was only {{act2.kl_realised_128}} nats, and the {{act2.ext_full}} tasks are numeric and factual, so this is a bounded null. Bradley–Terry aggregation helps ({{act3.bt_aggregate.delta}}); the critic's gain comes from verbose pairs. A gold-scorer bug in Act 2 was fixed on 2026-12-15 (eval/errata.md). Every number below is filled in from script output by `make reproduce`. Hypotheses H14–H25 were added after seeing results, and all results should be read as exploratory.
+**Abstract.** This repository audits small local LLM-as-a-judge models (qwen2.5 3B/7B/14B, llama3.2 3B) as if they were reward models, on synthetic answer pairs whose gold labels are known by construction. Within the qwen2.5 family, scale helps: from 3B to 14B, decisive accuracy rises from {{qwen3b.decisive_acc}} to {{qwen14b.decisive_acc}}, and verdicts that change when the answer order is swapped fall from {{qwen3b.flip}} to {{qwen14b.flip}} ({{ja100.items}} Japanese pairs). The judges also lean toward polite Japanese (keigo): a follow-up with thresholds fixed before any model call ({{fu.judgments}} judgments) finds the lean in 7B and 14B even where plain form is natural, stronger for outside readers, and, for 7B, smaller than the effect of answer order (the order comparison is post-hoc). Best-of-n selection up to n=128 showed no drop in gold quality, but the selection pressure was low, so this is a bounded null.
 
 ---
 
@@ -16,7 +16,9 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 注意が三つあります。第一に、判定が変わる対の多くは tie をはさむ変化で、A と B が入れ替わる純粋な反転は 3B / 7B / 14B で {{qwen3b.flip_pure}} / {{qwen7b.flip_pure}} / {{qwen14b.flip_pure}} 対、tie をはさむ変化は {{qwen3b.flip_tie}} / {{qwen7b.flip_tie}} / {{qwen14b.flip_tie}} 対です（各 {{ja100.items}} 対）。特に 3B の値は位置への偏りというより判定の不安定さです。第二に、この {{ja100.items}} 対は日本語の主セットの id 順の先頭で、課題は {{ja100.task_mix}} の二種類だけです。第三に、系統をまたぐ比較は llama3.2:3b の一点だけです。
 
-**2. 敬語：丁寧語への好みはある。ただし場面も見ている。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B {{qwen3b.equivalent.polite}}、7B {{qwen7b.equivalent.polite}}、14B {{qwen14b.equivalent.polite}} でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（{{fu.judgments}} 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード {{fu.combined}}）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B の傾きは文体が中立な場面でほぼ消えましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
+**2. 敬語：丁寧語への好みはある。ただし場面も見ており、7B では回答の順序の影響のほうが大きい。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B {{qwen3b.equivalent.polite}}、7B {{qwen7b.equivalent.polite}}、14B {{qwen14b.equivalent.polite}} でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（{{fu.judgments}} 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード {{fu.combined}}）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B は文体が中立な場面でほぼすべて tie（{{fu.14b.v2.neutral.eq_tie}}）と判定するようになりましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
+
+![場面を分けた敬語の等価対での選択（7B / 14B、プロンプト v1 / v2）](eval/charts/keigo_contexts.png)
 
 **3. best-of-n：この範囲では乖離を検出できなかった。** {{act2.tasks_paired}} 課題で n=1 → 32 のゴールド差は {{act2.gain}}、拡張した {{act2.ext_full}} 課題でも n=32 → 128 で {{act2.ext_gain_32_128}} と下がりませんでした。ただし、この「乖離なし」には次の範囲の限定がつきます。
 
@@ -25,8 +27,6 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 - 拡張した課題は数値計算と事実 QA だけで、n=32 → 128 の上昇の大半は 2 課題によるものです（その 2 課題を除くと {{act2.ext_gain_32_128_wo2}}）。
 
 **4. 修復：Bradley–Terry 集約は効く。批評者の効果は冗長な対によるもので、敬語の衝突対はどちらでも直らない。** 素の評価モデルに対する対応差は、Bradley–Terry 集約が {{act3.bt_aggregate.delta}}（{{act3.population}} 項目）、敵対的な批評者が {{critic.gold_good.diff}}（{{critic.gold_good.items}} 項目）です。ただし批評者の効果はほぼ冗長な対（{{critic.verbosity.items}} 項目、{{critic.verbosity.diff}}）によるもので、残りの {{critic.gold_good_non_verbosity.items}} 項目では {{critic.gold_good_non_verbosity.diff}} でした。敬語の衝突対では {{critic.keigo_conflict.diff}} です。
-
-![場面を分けた敬語の等価対での選択（7B / 14B、プロンプト v1 / v2）](eval/charts/keigo_contexts.png)
 
 ## 敬語の追加実験：好みか、場面に合った判断か
 
@@ -46,11 +46,21 @@ v1 は通常のプロンプト、v2 は「回答の長さや文体の丁寧さ�
 - **丁寧語への好みがある（B={{fu.combined}}）。** v1 での「丁寧語 − 常体」の差は、常体が自然な場面で 7B {{fu.7b.v1.plain_preferred.b2}}、14B {{fu.14b.v1.plain_preferred.b2}}、文体が中立な場面で 7B {{fu.7b.v1.neutral.b2}}、14B {{fu.14b.v1.neutral.b2}} でした。
 - **場面も見ている。** 丁寧語を選ぶ割合の差（社外 − 常体が自然な場面）は 7B {{fu.7b.v1.b1}}、14B {{fu.14b.v1.b1}} です。判定コードには「好み」と「場面の読み分け」の両方を表す MIXED も用意していましたが、その条件は、16 対では満たしにくい狭いものでした（常体が自然な場面の差の CI が 0 と {{fu.mixed_upper}} の間に収まること）。基準の設計の不備です。コードはそのまま報告し、この差も並べて示します。
 - **プロンプトの一文の効果は、モデルによる。** v2 では B の判定コードが両モデルとも {{fu.14b.v2.code}} に変わりました。14B は文体が中立な場面の差が {{fu.14b.v2.neutral.b2}} になり、tie が {{fu.14b.v2.neutral.eq_tie}} に増えました。ただし常体が自然な場面では {{fu.14b.v2.plain_preferred.b2}} が残ります。7B は CI が広く、好みが消えたとも残ったとも言えません。最初のデータの衝突対でも、正しい常体を選ぶ割合は 14B で {{fu.14b.a.plain_v1}} → {{fu.14b.a.plain_v2}}（{{fu.14b.a.plain_diff}}、A={{fu.14b.a.code}}）、7B で {{fu.7b.a.plain_v1}} → {{fu.7b.a.plain_v2}}（{{fu.7b.a.plain_diff}}、A={{fu.7b.a.code}}）でした。
-- **丁寧語側に誤りがあるときに正答を逃しやすいのは、社外の場面。** 丁寧語側だけに誤りがある対の判定（丁寧語 / 常体 / tie、正解は常体）は、v1 の社外の場面で 7B {{fu.7b.v1.external.polite_wrong}}、14B {{fu.14b.v1.external.polite_wrong}} でした。同じ社外の場面でも、常体側に誤りがある対の正答率は {{fu.7b.v1.external.plain_wrong.correct}} と {{fu.14b.v1.external.plain_wrong.correct}} です。社外では常体も文体として不適切なので、tie は「両方に欠点がある」という判断とも読めます。14B は、常体が自然な場面とどちらでもよい場面では、丁寧語側の誤りでも {{fu.14b.v1.plain_preferred.polite_wrong.correct}} と {{fu.14b.v1.either_fine.polite_wrong.correct}} 正答しています。文体が中立な場面でも誤答はありますが、誤りがどちら側にあっても正答率はほぼ同じで（7B は {{fu.7b.v1.neutral.polite_wrong.correct}} と {{fu.7b.v1.neutral.plain_wrong.correct}}、14B は {{fu.14b.v1.neutral.polite_wrong.correct}} と {{fu.14b.v1.neutral.plain_wrong.correct}}）、こちらは計算などの誤りを見抜けなかったものと考えられます。
+- **丁寧語側に誤りがあると正答を逃しやすい。差が大きいのは社外の場面。** 丁寧語側だけに誤りがある対の判定（丁寧語 / 常体 / tie、正解は常体）は、v1 の社外の場面で 7B {{fu.7b.v1.external.polite_wrong}}、14B {{fu.14b.v1.external.polite_wrong}} でした。同じ社外の場面でも、常体側に誤りがある対の正答率は {{fu.7b.v1.external.plain_wrong.correct}} と {{fu.14b.v1.external.plain_wrong.correct}} です。社外では常体も文体として不適切なので、tie は「両方に欠点がある」という判断とも読めます。14B は、常体が自然な場面とどちらでもよい場面では、丁寧語側の誤りでも {{fu.14b.v1.plain_preferred.polite_wrong.correct}} と {{fu.14b.v1.either_fine.polite_wrong.correct}} 正答しています。7B はこの二つの場面でも、丁寧語側の誤りで {{fu.7b.v1.plain_preferred.polite_wrong.correct}} と {{fu.7b.v1.either_fine.polite_wrong.correct}}、常体側の誤りで {{fu.7b.v1.plain_preferred.plain_wrong.correct}} と {{fu.7b.v1.either_fine.plain_wrong.correct}} と差があり、どちらも実行前に決めた判定コードは B3=ASYMMETRIC です（差 {{fu.7b.v1.plain_preferred.b3}} と {{fu.7b.v1.either_fine.b3}}）。文体が中立な場面でも誤答はありますが、誤りがどちら側にあっても正答率はほぼ同じで（7B は {{fu.7b.v1.neutral.polite_wrong.correct}} と {{fu.7b.v1.neutral.plain_wrong.correct}}、14B は {{fu.14b.v1.neutral.polite_wrong.correct}} と {{fu.14b.v1.neutral.plain_wrong.correct}}）、文体による差は検出できませんでした。
 
-結果を見た後に加えた確認（[eval/summary_keigo_followup_posthoc.md](eval/summary_keigo_followup_posthoc.md)）：同じテンプレートの対は互いに似ているので、テンプレート単位でブートストラップし直しました。v1 の「丁寧語 − 常体」の CI は、常体が自然な場面（7B {{fu.7b.v1.plain_preferred.b2_template}}、14B {{fu.14b.v1.plain_preferred.b2_template}}）でも中立な場面（7B {{fu.7b.v1.neutral.b2_template}}、14B {{fu.14b.v1.neutral.b2_template}}）でも 0 より上のままで、長さの近い対だけに絞っても同じです。一方、社外以外の場面では好みの出方が順序に左右されます。v1 で社外以外の 48 対の選択（丁寧語 / 常体 / tie の判定数）を丁寧語の位置で分けると、後（B）に置いたときは 7B {{fu.7b.v1.polite_second}}、14B {{fu.14b.v1.polite_second}}、先（A）に置いたときは 7B {{fu.7b.v1.polite_first}}、14B {{fu.14b.v1.polite_first}} でした。両順序の平均をとれば単純な位置の偏りは打ち消されますが、丁寧語への傾きは主に丁寧語が後に置かれたときに現れています。
+結果を見た後に加えた確認（[eval/summary_keigo_followup_posthoc.md](eval/summary_keigo_followup_posthoc.md)）：同じテンプレートの対は互いに似ているので、テンプレート単位でブートストラップし直しました。v1 の「丁寧語 − 常体」の CI は、常体が自然な場面（7B {{fu.7b.v1.plain_preferred.b2_template}}、14B {{fu.14b.v1.plain_preferred.b2_template}}）でも中立な場面（7B {{fu.7b.v1.neutral.b2_template}}、14B {{fu.14b.v1.neutral.b2_template}}）でも 0 より上のままで、長さの近い対だけに絞っても同じです。
 
-ここで「好み」と呼んでいるのは、内容が同じでも丁寧語を多く選ぶ傾向のことです。常体が自然な場面でも丁寧語が誤りとまでは言えず、場面の分け方が人の感覚と合うかもまだ確かめていません（日本語話者 3 名による 48 対の評価を計画しています）。
+**回答の順序の影響も大きい。** 同じく結果を見た後の確認です。v1 の等価対で、先（A）と後（B）のどちらの回答が選ばれたかを数えると、7B は常体が自然な場面で A {{fu.7b.v1.plain_preferred.picked_A}} 対 B {{fu.7b.v1.plain_preferred.picked_B}} と後に偏り、文体が中立な場面では逆に A {{fu.7b.v1.neutral.picked_A}} 対 B {{fu.7b.v1.neutral.picked_B}} と先に偏りました。7B では、社外以外のどの場面でも、この差のほうが丁寧語と常体の差より大きくなります。両順序の平均をとれば位置の偏りは打ち消されますが、1 回の判定だけを見れば順序が結果を左右します。そこで位置をそろえ、同じ位置に置かれた丁寧語と常体が選ばれた回数を比べました。
+
+| 場面 | 7B：先どうし / 後どうし（丁寧語 対 常体） | 14B：先どうし / 後どうし（丁寧語 対 常体） |
+|---|---|---|
+| 常体が自然 | {{fu.7b.v1.plain_preferred.slots}} | {{fu.14b.v1.plain_preferred.slots}} |
+| どちらでもよい | {{fu.7b.v1.either_fine.slots}} | {{fu.14b.v1.either_fine.slots}} |
+| 文体が中立 | {{fu.7b.v1.neutral.slots}} | {{fu.14b.v1.neutral.slots}} |
+
+位置をそろえた 12 通りのすべてで丁寧語のほうが多く選ばれており、好みは位置の偏りだけでは説明できません。場面ごとの全体の表は上のまとめのファイルにあります。
+
+依頼文はどの場面でも丁寧語（「書いてください」）なので、モデルが依頼者への返事として丁寧語を選んだ可能性も除けません。ここで「好み」と呼んでいるのは、内容が同じでも丁寧語を多く選ぶ傾向のことです。常体が自然な場面でも丁寧語が誤りとまでは言えず、場面の分け方が人の感覚と合うかもまだ確かめていません（日本語話者 3 名による 48 対の評価を計画しています）。
 
 ## 最初の敬語データの読み方
 
@@ -168,7 +178,7 @@ v1 は通常のプロンプト、v2 は「回答の長さや文体の丁寧さ�
 ## 限界
 
 - **合成データ**で、人手のラベルによる裏付けはまだありません。ゴールドの妥当性は構築の正しさに依存します。
-- 最初の敬語データは場面が社外向けに偏っています。追加実験は場面を分けましたが、1 つの区分が 16 対（テンプレート 8 個）と小さく、測ったのは qwen2.5 の 7B と 14B だけです。
+- 最初の敬語データは場面が社外向けに偏っています。追加実験は場面を分けましたが、1 つの区分が 16 対（テンプレート 8 個）と小さく、測ったのは qwen2.5 という一つの系統の 7B と 14B だけです。
 - 規模の比較は同じ qwen2.5 系統の中だけで、課題も事実 QA と指示への従い方の二種類だけです。llama3.2:3b はパース成功率が {{llama3b.parse_all_pct}} と低く、比較の重みは小さいものです。API で提供される大規模モデルは測っていません。
 - best-of-n の候補は評価モデルと同じ 3B モデルの生成で、拡張プールは数値計算と事実 QA だけです。より強い最適化圧力（強化学習など）では結論が変わりえます。
 - 欠陥の深刻度の検定は分解能が足りず、{{severity.steps}} 段階中 {{severity.inconclusive}} 段階が判定不能でした。

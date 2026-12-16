@@ -35,7 +35,7 @@ DESIGN_CONSTANTS = {
     # 192 v3 pairs (16 per cell from 8 templates) and 48 labelled pairs;
     # 25 hypotheses
     "340", "200", "60", "40", "120", "10", "4", "192", "16", "8", "48",
-    "25",
+    "25", "12",
     # judge and scale constants: 1-10 points, n grid, 3 repeats,
     # call counts in the repair table, "2 tasks"
     "1", "2", "3", "6", "32", "128",

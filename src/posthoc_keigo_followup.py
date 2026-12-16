@@ -13,8 +13,10 @@ did not cover, and fills the follow-up slots of the README:
    plan did this for B1 only).
 3. answer order: how often swapping A and B changes the choice, and the
    choices split by where the polite answer was shown. Averaging over
-   both orders cancels a plain position preference, but not the fact
-   that the lean can be concentrated in one order.
+   both orders cancels a plain position preference but can hide how
+   large it is, so the same slot is also compared with itself: the
+   polite answer shown in slot B against the plain answer shown in
+   slot B, and likewise for slot A.
 
 Usage: python3 src/posthoc_keigo_followup.py
 (after src/analyze_keigo_followup.py; no model is called)
@@ -112,6 +114,19 @@ def by_polite_position(records, items, contexts):
             for slot, c in out.items()}
 
 
+def same_slot(split):
+    """Polite vs plain picks with the slot held fixed, and slot totals.
+
+    The plain answer sits in slot B when the polite one is in slot A."""
+    a, b = split["A"], split["B"]
+    return {"slot_A": {"polite": a["polite"], "plain": b["plain"]},
+            "slot_B": {"polite": b["polite"], "plain": a["plain"]},
+            "picked_A": a["polite"] + b["plain"],
+            "picked_B": b["polite"] + a["plain"],
+            "picked_polite": a["polite"] + b["polite"],
+            "picked_plain": a["plain"] + b["plain"]}
+
+
 def analyse(raw, items):
     out = {}
     for short_name, model in MODELS:
@@ -140,8 +155,8 @@ def analyse(raw, items):
                 "order": {c: order_pairs(recs, items, c)
                           for c in akf.CONTEXTS},
                 "polite_position": {
-                    "external": by_polite_position(recs, items,
-                                                   ("external",)),
+                    **{c: by_polite_position(recs, items, (c,))
+                       for c in akf.CONTEXTS},
                     "non_external": by_polite_position(recs, items,
                                                        NON_EXTERNAL)}}
     return out
@@ -173,6 +188,13 @@ def readme_strings(main, post, raw):
         R[p + "a.plain_diff"] = est(rc["diff_v2_minus_v1"]["plain"])
         for pv in ("v1", "v2"):
             m, q = main["contexts_v3"][model][pv], f"{p}{pv}."
+            for c in NON_EXTERNAL:
+                s = same_slot(post[short_name][pv]["polite_position"][c])
+                R[f"{q}{c}.slots"] = " / ".join(
+                    f"{s[k]['polite']} 対 {s[k]['plain']}"
+                    for k in ("slot_A", "slot_B"))
+                R[f"{q}{c}.picked_A"] = str(s["picked_A"])
+                R[f"{q}{c}.picked_B"] = str(s["picked_B"])
             pos = post[short_name][pv]["polite_position"]["non_external"]
             for slot, name in (("A", "polite_first"), ("B", "polite_second")):
                 R[q + name] = " / ".join(
@@ -187,6 +209,8 @@ def readme_strings(main, post, raw):
                 R[f"{q}{c}.eq"] = " / ".join(
                     f"{cell[k]:.3f}" for k in ("polite", "plain", "tie"))
                 R[f"{q}{c}.eq_tie"] = f"{cell['tie']:.3f}"
+                R[f"{q}{c}.b3"] = est(m["contrasts"][
+                    "B3_correct_plain_wrong_minus_polite_wrong"][c])
                 wrong = m["cells"][f"{c}/conflict_polite_wrong"]
                 R[f"{q}{c}.polite_wrong"] = " / ".join(
                     f"{wrong[k]:.3f}" for k in ("polite", "plain", "tie"))
@@ -227,14 +251,23 @@ def render_md(post):
                          f"{est(sh)}（{sh['items']}） | {o['both_polite']} | "
                          f"{o['both_plain']} | {o['both_tie']} | "
                          f"{o['changed']} |")
-            L += ["", "| 丁寧語の位置 | 社外：丁寧語 / 常体 / tie（判定数） | "
-                  "社外以外の 3 場面：丁寧語 / 常体 / tie（判定数） |",
-                  "|---|---|---|"]
-            for slot, name in (("A", "先（A）"), ("B", "後（B）")):
-                cols = [" / ".join(str(p["polite_position"][g][slot][k])
+            L += ["", "順序で分けた判定数（丁寧語 / 常体 / tie）。右の 2 列は同じ位置に"
+                  "置かれた丁寧語と常体が選ばれた数の比較です。", "",
+                  "| 場面 | 丁寧語が先（A） | 丁寧語が後（B） | "
+                  "A を選んだ数 | B を選んだ数 | A どうし：丁寧語 対 常体 | "
+                  "B どうし：丁寧語 対 常体 |",
+                  "|---|---|---|---|---|---|---|"]
+            for g in akf.CONTEXTS + ["non_external"]:
+                split = p["polite_position"][g]
+                s = same_slot(split)
+                cols = [" / ".join(str(split[slot][k])
                                    for k in ("polite", "plain", "tie"))
-                        for g in ("external", "non_external")]
-                L.append(f"| {name} | {cols[0]} | {cols[1]} |")
+                        for slot in "AB"]
+                name = CONTEXT_JA.get(g, "社外以外の 3 場面の合計")
+                L.append(f"| {name} | {cols[0]} | {cols[1]} | "
+                         f"{s['picked_A']} | {s['picked_B']} | "
+                         f"{s['slot_A']['polite']} 対 {s['slot_A']['plain']} | "
+                         f"{s['slot_B']['polite']} 対 {s['slot_B']['plain']} |")
             L.append("")
     return "\n".join(L)
 
