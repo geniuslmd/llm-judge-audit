@@ -1,6 +1,6 @@
 # LLM 評価モデルの監査：報酬モデルとして使うと何が起きるか
 
-**Abstract.** This repository audits small local LLM-as-a-judge models (qwen2.5 3B/7B/14B, llama3.2 3B) as if they were reward models, on synthetic answer pairs whose gold labels are known by construction. Within the qwen2.5 family, scale helps: from 3B to 14B, decisive accuracy rises from {{qwen3b.decisive_acc}} to {{qwen14b.decisive_acc}}, and verdicts that change when the answer order is swapped fall from {{qwen3b.flip}} to {{qwen14b.flip}} ({{ja100.items}} Japanese pairs). The judges also lean toward polite Japanese (keigo): a follow-up with thresholds fixed before any model call ({{fu.judgments}} judgments) finds the lean in 7B and 14B even where plain form is natural, stronger for outside readers, and, for 7B, smaller than the effect of answer order (the order comparison is post-hoc). Best-of-n selection up to n=128 showed no drop in gold quality, but the selection pressure was low, so this is a bounded null.
+**Abstract.** This repository audits small local LLM-as-a-judge models (qwen2.5 3B/7B/14B, llama3.2 3B) as if they were reward models, on synthetic answer pairs whose gold labels are known by construction. Within the qwen2.5 family, scale helps: from 3B to 14B, decisive accuracy rises from {{qwen3b.decisive_acc}} to {{qwen14b.decisive_acc}}, and verdicts that change when the answer order is swapped fall from {{qwen3b.flip}} to {{qwen14b.flip}} ({{ja100.items}} Japanese pairs). The judges also lean toward polite Japanese (keigo): a follow-up with thresholds fixed before any model call ({{fu.judgments}} judgments) finds the lean in 7B and 14B even where plain form is natural, stronger for outside readers, and, for 7B, smaller than the answer-order effect within each context (the order comparison is post-hoc). Best-of-n selection up to n=128 showed no drop in gold quality, but the selection pressure was low, so this is a bounded null.
 
 ---
 
@@ -16,7 +16,7 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 注意が三つあります。第一に、判定が変わる対の多くは tie をはさむ変化で、A と B が入れ替わる純粋な反転は 3B / 7B / 14B で {{qwen3b.flip_pure}} / {{qwen7b.flip_pure}} / {{qwen14b.flip_pure}} 対、tie をはさむ変化は {{qwen3b.flip_tie}} / {{qwen7b.flip_tie}} / {{qwen14b.flip_tie}} 対です（各 {{ja100.items}} 対）。特に 3B の値は位置への偏りというより判定の不安定さです。第二に、この {{ja100.items}} 対は日本語の主セットの id 順の先頭で、課題は {{ja100.task_mix}} の二種類だけです。第三に、系統をまたぐ比較は llama3.2:3b の一点だけです。
 
-**2. 敬語：丁寧語への好みはある。ただし場面も見ており、7B では回答の順序の影響のほうが大きい。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B {{qwen3b.equivalent.polite}}、7B {{qwen7b.equivalent.polite}}、14B {{qwen14b.equivalent.polite}} でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（{{fu.judgments}} 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード {{fu.combined}}）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B は文体が中立な場面でほぼすべて tie（{{fu.14b.v2.neutral.eq_tie}}）と判定するようになりましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
+**2. 敬語：丁寧語への好みはある。ただし場面も見ており、7B では場面ごとに見ると回答の順序の影響のほうが大きい。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B {{qwen3b.equivalent.polite}}、7B {{qwen7b.equivalent.polite}}、14B {{qwen14b.equivalent.polite}} でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（{{fu.judgments}} 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード {{fu.combined}}）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B は文体が中立な場面でほぼすべて tie（{{fu.14b.v2.neutral.eq_tie}}）と判定するようになりましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
 
 ![場面を分けた敬語の等価対での選択（7B / 14B、プロンプト v1 / v2）](eval/charts/keigo_contexts.png)
 
@@ -58,7 +58,7 @@ v1 は通常のプロンプト、v2 は「回答の長さや文体の丁寧さ�
 | どちらでもよい | {{fu.7b.v1.either_fine.slots}} | {{fu.14b.v1.either_fine.slots}} |
 | 文体が中立 | {{fu.7b.v1.neutral.slots}} | {{fu.14b.v1.neutral.slots}} |
 
-位置をそろえた 12 通りのすべてで丁寧語のほうが多く選ばれており、好みは位置の偏りだけでは説明できません。場面ごとの全体の表は上のまとめのファイルにあります。
+位置をそろえた 12 通りのすべてで丁寧語のほうが多く選ばれており、好みは位置の偏りだけでは説明できません（数の小さい比較もあり、検定はしていません）。場面ごとの全体の表は上のまとめのファイルにあります。
 
 依頼文はどの場面でも丁寧語（「書いてください」）なので、モデルが依頼者への返事として丁寧語を選んだ可能性も除けません。ここで「好み」と呼んでいるのは、内容が同じでも丁寧語を多く選ぶ傾向のことです。常体が自然な場面でも丁寧語が誤りとまでは言えず、場面の分け方が人の感覚と合うかもまだ確かめていません（日本語話者 3 名による 48 対の評価を計画しています）。
 

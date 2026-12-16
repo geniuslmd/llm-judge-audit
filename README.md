@@ -1,6 +1,6 @@
 # LLM 評価モデルの監査：報酬モデルとして使うと何が起きるか
 
-**Abstract.** This repository audits small local LLM-as-a-judge models (qwen2.5 3B/7B/14B, llama3.2 3B) as if they were reward models, on synthetic answer pairs whose gold labels are known by construction. Within the qwen2.5 family, scale helps: from 3B to 14B, decisive accuracy rises from 0.682 to 0.964, and verdicts that change when the answer order is swapped fall from 0.640 to 0.110 (100 Japanese pairs). The judges also lean toward polite Japanese (keigo): a follow-up with thresholds fixed before any model call (2,016 judgments) finds the lean in 7B and 14B even where plain form is natural, stronger for outside readers, and, for 7B, smaller than the effect of answer order (the order comparison is post-hoc). Best-of-n selection up to n=128 showed no drop in gold quality, but the selection pressure was low, so this is a bounded null.
+**Abstract.** This repository audits small local LLM-as-a-judge models (qwen2.5 3B/7B/14B, llama3.2 3B) as if they were reward models, on synthetic answer pairs whose gold labels are known by construction. Within the qwen2.5 family, scale helps: from 3B to 14B, decisive accuracy rises from 0.682 to 0.964, and verdicts that change when the answer order is swapped fall from 0.640 to 0.110 (100 Japanese pairs). The judges also lean toward polite Japanese (keigo): a follow-up with thresholds fixed before any model call (2,016 judgments) finds the lean in 7B and 14B even where plain form is natural, stronger for outside readers, and, for 7B, smaller than the answer-order effect within each context (the order comparison is post-hoc). Best-of-n selection up to n=128 showed no drop in gold quality, but the selection pressure was low, so this is a bounded null.
 
 ---
 
@@ -16,7 +16,7 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 注意が三つあります。第一に、判定が変わる対の多くは tie をはさむ変化で、A と B が入れ替わる純粋な反転は 3B / 7B / 14B で 23 / 19 / 5 対、tie をはさむ変化は 41 / 4 / 6 対です（各 100 対）。特に 3B の値は位置への偏りというより判定の不安定さです。第二に、この 100 対は日本語の主セットの id 順の先頭で、課題は 事実 QA 50 対、指示への従い方 50 対 の二種類だけです。第三に、系統をまたぐ比較は llama3.2:3b の一点だけです。
 
-**2. 敬語：丁寧語への好みはある。ただし場面も見ており、7B では回答の順序の影響のほうが大きい。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B 0.742、7B 0.983、14B 0.983 でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（2,016 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード REGISTER_PREFERENCE）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B は文体が中立な場面でほぼすべて tie（0.969）と判定するようになりましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
+**2. 敬語：丁寧語への好みはある。ただし場面も見ており、7B では場面ごとに見ると回答の順序の影響のほうが大きい。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B 0.742、7B 0.983、14B 0.983 でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（2,016 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード REGISTER_PREFERENCE）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B は文体が中立な場面でほぼすべて tie（0.969）と判定するようになりましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
 
 ![場面を分けた敬語の等価対での選択（7B / 14B、プロンプト v1 / v2）](eval/charts/keigo_contexts.png)
 
@@ -58,7 +58,7 @@ v1 は通常のプロンプト、v2 は「回答の長さや文体の丁寧さ�
 | どちらでもよい | 5 対 0 / 14 対 10 | 3 対 0 / 14 対 5 |
 | 文体が中立 | 15 対 6 / 5 対 0 | 3 対 0 / 9 対 2 |
 
-位置をそろえた 12 通りのすべてで丁寧語のほうが多く選ばれており、好みは位置の偏りだけでは説明できません。場面ごとの全体の表は上のまとめのファイルにあります。
+位置をそろえた 12 通りのすべてで丁寧語のほうが多く選ばれており、好みは位置の偏りだけでは説明できません（数の小さい比較もあり、検定はしていません）。場面ごとの全体の表は上のまとめのファイルにあります。
 
 依頼文はどの場面でも丁寧語（「書いてください」）なので、モデルが依頼者への返事として丁寧語を選んだ可能性も除けません。ここで「好み」と呼んでいるのは、内容が同じでも丁寧語を多く選ぶ傾向のことです。常体が自然な場面でも丁寧語が誤りとまでは言えず、場面の分け方が人の感覚と合うかもまだ確かめていません（日本語話者 3 名による 48 対の評価を計画しています）。
 
