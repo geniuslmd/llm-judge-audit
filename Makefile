@@ -19,8 +19,9 @@ reproduce:
 	$(PY) src/analyze_harness_offline.py > /dev/null
 	$(PY) src/equivalence_tests.py --write > /dev/null
 	$(PY) src/reanalysis.py > /dev/null
-	$(PY) src/render_readme.py
 	$(PY) src/analyze_keigo_followup.py
+	$(PY) src/posthoc_keigo_followup.py > /dev/null
+	$(PY) src/render_readme.py
 	$(PY) src/make_charts.py > /dev/null
 	@echo "reproduce: done"
 

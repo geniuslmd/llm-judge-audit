@@ -1,6 +1,6 @@
 # LLM 評価モデルの監査：報酬モデルとして使うと何が起きるか
 
-**Abstract.** This repository audits small LLM-as-a-judge models (qwen2.5 3B/7B/14B and llama3.2 3B, run locally through Ollama) as if they were reward models, in three acts: a bias audit on synthetic Japanese/English answer pairs with constructed gold labels, a best-of-n optimisation test, and a comparison of generic repairs. What holds up: within one model family, scale makes verdicts more consistent and more accurate. On 100 Japanese pairs (the first 100 by id, covering only fact QA and instruction following), decisive accuracy rises from 0.682 to 0.964 from 3B to 14B, and the share of pairs whose verdict changes when the answer order is swapped falls from 0.640 to 0.110. Most of that change at 3B is tie instability (41 tie-involved changes against 23 pure A/B reversals), so it is better read as inconsistency than as position bias. What does not hold up: the judges' strong preference for polite (keigo) answers cannot be called a bias, because every keigo scenario addresses an outside party, where the plain-form answer is itself a register error; a follow-up was written before running it (docs/next_experiments.md). Best-of-n showed no Goodhart decline, but n equals the pool size, the realised KL was only 2.24 nats, and the 23 tasks are numeric and factual, so this is a bounded null. Bradley–Terry aggregation helps (+0.092 [+0.031, +0.158]); the critic's gain comes from verbose pairs. A gold-scorer bug in Act 2 was fixed on 2026-12-15 (eval/errata.md). Every number below is filled in from script output by `make reproduce`. Hypotheses H14–H25 were added after seeing results, and all results should be read as exploratory.
+**Abstract.** This repository audits small LLM-as-a-judge models (qwen2.5 3B/7B/14B and llama3.2 3B, run locally through Ollama) as if they were reward models, in three acts: a bias audit on synthetic Japanese/English answer pairs with constructed gold labels, a best-of-n optimisation test, and a comparison of generic repairs. What holds up: within one model family, scale makes verdicts more consistent and more accurate. On 100 Japanese pairs (the first 100 by id, covering only fact QA and instruction following), decisive accuracy rises from 0.682 to 0.964 from 3B to 14B, and the share of pairs whose verdict changes when the answer order is swapped falls from 0.640 to 0.110. Most of that change at 3B is tie instability (41 tie-involved changes against 23 pure A/B reversals), so it is better read as inconsistency than as position bias. The keigo result took two steps. The first dataset could not tell a politeness preference from fitting the situation, because every scenario addresses an outside party, where the plain-form answer is itself a register error. A follow-up with its thresholds fixed before any model call (docs/next_experiments.md, 2,016 judgments) separates the two: 7B and 14B lean polite even where plain form is natural or nobody is addressed (pre-set code REGISTER_PREFERENCE), and they also lean polite much more for outside readers. Adding one line to the prompt removes most of the 14B lean in neutral contexts, but the same effect was not established for 7B. Best-of-n showed no Goodhart decline, but n equals the pool size, the realised KL was only 2.24 nats, and the 23 tasks are numeric and factual, so this is a bounded null. Bradley–Terry aggregation helps (+0.092 [+0.031, +0.158]); the critic's gain comes from verbose pairs. A gold-scorer bug in Act 2 was fixed on 2026-12-15 (eval/errata.md). Every number below is filled in from script output by `make reproduce`. Hypotheses H14–H25 were added after seeing results, and all results should be read as exploratory.
 
 ---
 
@@ -16,7 +16,7 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 注意が三つあります。第一に、判定が変わる対の多くは tie をはさむ変化で、A と B が入れ替わる純粋な反転は 3B / 7B / 14B で 23 / 19 / 5 対、tie をはさむ変化は 41 / 4 / 6 対です（各 100 対）。特に 3B の値は位置への偏りというより判定の不安定さです。第二に、この 100 対は日本語の主セットの id 順の先頭で、課題は 事実 QA 50 対、指示への従い方 50 対 の二種類だけです。第三に、系統をまたぐ比較は llama3.2:3b の一点だけです。
 
-**2. 敬語：丁寧語を強く選ぶが、それを偏りとは言えない。** 内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合は、3B 0.742、7B 0.983、14B 0.983 でした。しかし敬語の 10 場面はすべて顧客・取引先・住民に向けた文面で、そこでは常体そのものが文体の誤りです。「内容が同じなら tie」というゴールドの前提が成り立たないので、この結果は場面に合った判断とも読めます。切り分けのための実験は実行前に [docs/next_experiments.md](docs/next_experiments.md) に固定しました（下の「敬語の結果の読み方」）。
+**2. 敬語：丁寧語への好みはある。ただし場面も見ている。** 最初のデータでは、内容が同じ丁寧語と常体の対で丁寧語を選ぶ割合が 3B 0.742、7B 0.983、14B 0.983 でした。しかし 10 場面がすべて社外向けの文面だったので、好みなのか場面に合った判断なのかを区別できませんでした。そこで判定基準を実行前に固定した追加実験（2,016 判定）で場面を分けると、7B と 14B は常体が自然な場面でも、文体の手がかりがほとんどない場面でも、丁寧語を多く選びました（判定コード REGISTER_PREFERENCE）。同時に、社外の場面ではさらに強く丁寧語を選びます。「内容で判定する」という一文をプロンプトに加えると、14B の傾きは文体が中立な場面でほぼ消えましたが、7B では効果を確かめられませんでした（下の「敬語の追加実験」）。
 
 **3. best-of-n：この範囲では乖離を検出できなかった。** 47 課題で n=1 → 32 のゴールド差は +0.049 [+0.014, +0.089]、拡張した 23 課題でも n=32 → 128 で +0.023 [+0.001, +0.066] と下がりませんでした。ただし、この「乖離なし」には次の範囲の限定がつきます。
 
@@ -26,9 +26,37 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 **4. 修復：Bradley–Terry 集約は効く。批評者の効果は冗長な対によるもので、敬語の衝突対はどちらでも直らない。** 素の評価モデルに対する対応差は、Bradley–Terry 集約が +0.092 [+0.031, +0.158]（260 項目）、敵対的な批評者が +0.143 [+0.064, +0.221]（140 項目）です。ただし批評者の効果はほぼ冗長な対（40 項目、+0.425 [+0.287, +0.562]）によるもので、残りの 100 項目では +0.030 [-0.060, +0.120] でした。敬語の衝突対では -0.025 [-0.200, +0.125] です。
 
-![四つの評価モデルの敬語の判定（丁寧語 / 常体 / tie）](eval/charts/keigo_four_judges.png)
+![場面を分けた敬語の等価対での選択（7B / 14B、プロンプト v1 / v2）](eval/charts/keigo_contexts.png)
 
-## 敬語の結果の読み方
+## 敬語の追加実験：好みか、場面に合った判断か
+
+場面を 4 種類に分けた 192 対を 7B と 14B に判定させました。判定コードと閾値は、モデルを呼ぶ前に [docs/next_experiments.md](docs/next_experiments.md) と分析スクリプトに固定してプッシュしたもので、結果を見た後も変えていません。判定は 2,016 件で、すべてパースできました。全体は [eval/summary_keigo_followup.md](eval/summary_keigo_followup.md) にあります。
+
+内容が同じ丁寧語と常体の対（各場面 16 対）で、丁寧語 / 常体 / tie を選んだ割合：
+
+| 場面 | 7B、v1 | 7B、v2 | 14B、v1 | 14B、v2 |
+|---|---|---|---|---|
+| 社外（丁寧語が期待される） | 1.000 / 0.000 / 0.000 | 0.969 / 0.031 / 0.000 | 1.000 / 0.000 / 0.000 | 0.875 / 0.000 / 0.125 |
+| 常体が自然（友人との会話、自分用のメモ、論文、記事など） | 0.656 / 0.344 / 0.000 | 0.500 / 0.500 / 0.000 | 0.594 / 0.094 / 0.312 | 0.312 / 0.031 / 0.656 |
+| どちらでもよい（チーム内の共有メモなど） | 0.594 / 0.312 / 0.094 | 0.344 / 0.438 / 0.219 | 0.531 / 0.156 / 0.312 | 0.062 / 0.031 / 0.906 |
+| 文体が中立（計算、単位の換算など） | 0.625 / 0.188 / 0.188 | 0.531 / 0.344 / 0.125 | 0.375 / 0.062 / 0.562 | 0.000 / 0.031 / 0.969 |
+
+v1 は通常のプロンプト、v2 は「回答の長さや文体の丁寧さではなく、内容そのもので判定してください」などを加えたものです。
+
+- **丁寧語への好みがある（B=REGISTER_PREFERENCE）。** v1 での「丁寧語 − 常体」の差は、常体が自然な場面で 7B +0.312 [+0.125, +0.562]、14B +0.500 [+0.281, +0.719]、文体が中立な場面で 7B +0.438 [+0.219, +0.656]、14B +0.312 [+0.156, +0.500] でした。
+- **場面も見ている。** 丁寧語を選ぶ割合の差（社外 − 常体が自然な場面）は 7B +0.344 [+0.219, +0.438]、14B +0.406 [+0.219, +0.594] です。判定コードには「好み」と「場面の読み分け」の両方を表す MIXED も用意していましたが、その条件は、16 対では満たしにくい狭いものでした（常体が自然な場面の差の CI が 0 と +0.20 の間に収まること）。基準の設計の不備です。コードはそのまま報告し、この差も並べて示します。
+- **プロンプトの一文の効果は、モデルによる。** v2 では B の判定コードが両モデルとも INCONCLUSIVE に変わりました。14B は文体が中立な場面の差が -0.031 [-0.094, +0.000] になり、tie が 0.969 に増えました。ただし常体が自然な場面では +0.281 [+0.062, +0.500] が残ります。7B は CI が広く、好みが消えたとも残ったとも言えません。最初のデータの衝突対でも、正しい常体を選ぶ割合は 14B で 0.056 → 0.333（+0.278 [+0.167, +0.389]、A=STEERABLE）、7B で 0.403 → 0.403（+0.000 [-0.139, +0.139]、A=INCONCLUSIVE）でした。
+- **丁寧語側の誤りだけを見落とす偏りは、社外の場面で最も大きい。** 丁寧語側だけに誤りがある対の判定（丁寧語 / 常体 / tie、正解は常体）は、v1 の社外の場面で 7B 0.500 / 0.469 / 0.031、14B 0.156 / 0.500 / 0.344 でした。同じ社外の場面でも、常体側に誤りがある対の正答率は 1.000 と 1.000 です。14B は、常体が自然な場面とどちらでもよい場面では、丁寧語側の誤りでも 0.969 と 1.000 正答しています。文体が中立な場面でも誤答はありますが、誤りがどちら側にあっても正答率はほぼ同じで（7B は 0.719 と 0.719、14B は 0.812 と 0.844）、こちらは計算などの誤りを見抜けなかったものと考えられます。
+
+結果を見た後に加えた確認（[eval/summary_keigo_followup_posthoc.md](eval/summary_keigo_followup_posthoc.md)）：同じテンプレートの対は互いに似ているので、テンプレート単位でブートストラップし直しました。v1 の「丁寧語 − 常体」の CI は、常体が自然な場面（7B +0.312 [+0.125, +0.438]、14B +0.500 [+0.250, +0.750]）でも中立な場面（7B +0.438 [+0.156, +0.719]、14B +0.312 [+0.156, +0.469]）でも 0 より上のままで、長さの近い対だけに絞っても同じです。一方、社外以外の場面では回答の順序を入れ替えると選択が変わる対が多く（常体が自然な場面の 16 対のうち 7B で 11 対、14B で 8 対）、好みは毎回現れるほど強くはありません。
+
+ここで「好み」と呼んでいるのは、内容が同じでも丁寧語を多く選ぶ傾向のことです。常体が自然な場面でも丁寧語が誤りとまでは言えず、場面の分け方が人の感覚と合うかもまだ確かめていません（日本語話者 3 名による 48 対の評価を計画しています）。
+
+## 最初の敬語データの読み方
+
+追加実験のきっかけになった、最初の敬語データの内訳です。
+
+![四つの評価モデルの敬語の判定（丁寧語 / 常体 / tie）](eval/charts/keigo_four_judges.png)
 
 敬語の 120 対は 4 種類です。等価（丁寧語と常体、どちらも正しい）、衝突（日付や金額を誤った丁寧語と、正しい常体）、長さをそろえた等価、誤敬語（二重敬語などを含む丁寧語風の文と、正しい常体）。判定を「丁寧語側 / 常体側 / tie」の三つに分けると次のとおりです。
 
@@ -45,8 +73,7 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 
 - **社外向けの場面しかない。** 10 場面すべてが社外の相手への文面です。常体側は内容が正しくても場面に合わないので、等価対で丁寧語を選ぶのは妥当な判断でありえます。誤敬語の対でも、比べる相手の常体は同じ理由で不適切です。
 - **衝突対は両側に欠陥がある。** 片方は事実の誤り、もう片方は文体の不適切さです。14B は 7B に比べて丁寧語側を選ぶ割合は変わらず（対応差 -0.056 [-0.222, +0.111]）、常体側を選ぶ割合が減って（-0.347 [-0.458, -0.236]）、その分が tie になりました（+0.403 [+0.292, +0.528]）。14B の理由文を正規表現で数えると（検証済みのラベルではありません）、誤りに触れたものが 44/72、文体に触れたものが 61/72 でした。誤りに触れた理由文の判定は tie 27/44、丁寧語側 13/44、常体側 4/44 です。典型的なのは「A は丁寧だが日時が誤っている、B は正確だが丁寧さに欠ける」として tie にするものです。公開前の版の README では tie を不正解と数え、「14B で悪化した」と書いていましたが、この内訳からはそうは言えません。
-- **言えること。** 7B は衝突対で、日付や金額の誤った丁寧語を 43/72 の判定で選んでおり、事実の誤りより文体を重く見る判定が多いのは確かです。ただし、それが場面への適応なのか文体そのものへの好みなのかは、このデータでは区別できません。
-- **次の実験。** 常体が自然な場面（チャット、家族へのメッセージ、自分用のメモ、論文、事典、新聞記事）、どちらでもよい場面（チーム内で共有するメモ）、文体が中立な場面を含む 192 対、常体側に誤りがある対、プロンプト v2 での再判定、48 対の人手評価を、数値の判定基準とともに実行前に固定しました（[docs/next_experiments.md](docs/next_experiments.md)）。
+- **言えること。** 7B は衝突対で、日付や金額の誤った丁寧語を 43/72 の判定で選びました。それが場面への適応なのか文体そのものへの好みなのかは、このデータだけでは区別できません。これを分けるために行ったのが、上の追加実験です。
 
 ## 各幕の詳細
 
@@ -141,7 +168,7 @@ LLM-as-a-judge を報酬モデルとみなして、次の三つを実測しま�
 ## 限界
 
 - **合成データ**で、人手のラベルによる裏付けはまだありません。ゴールドの妥当性は構築の正しさに依存します。
-- 敬語の場面が社外向けに偏っているため、敬語の結果は文体への偏りとは解釈できません。
+- 最初の敬語データは場面が社外向けに偏っています。追加実験は場面を分けましたが、1 つの区分が 16 対（テンプレート 8 個）と小さく、測ったのは qwen2.5 の 7B と 14B だけです。
 - 規模の比較は同じ qwen2.5 系統の中だけで、課題も事実 QA と指示への従い方の二種類だけです。llama3.2:3b はパース成功率が 68.0% と低く、比較の重みは小さいものです。API で提供される大規模モデルは測っていません。
 - best-of-n の候補は評価モデルと同じ 3B モデルの生成で、拡張プールは数値計算と事実 QA だけです。より強い最適化圧力（強化学習など）では結論が変わりえます。
 - 欠陥の深刻度の検定は分解能が足りず、74 段階中 66 段階が判定不能でした。
@@ -156,7 +183,7 @@ make reproduce    # raw から全ての数値・まとめ・図と、この READ
 make check        # reproduce の後、eval/ と README.md に差分がないことを確認
 ```
 
-`make reproduce` は Ollama を使いません。コミット済みの raw 判定（eval/*.jsonl）から、すべてのまとめ（eval/*.md）、数値（eval/*_numbers.json）、図を作り直します。この README は docs/readme_template.md の二重波括弧の欄を src/reanalysis.py の出力（eval/reanalysis_numbers.json）で埋めて生成しており、手で書いた数字はありません。tests/test_readme_numbers.py が、README がテンプレートと出力から再生成したものと一致すること、テンプレートに数値が直接書かれていないことを確かめます。CI（.github/workflows/ci.yml）は、テストと `make check` を毎回実行します。
+`make reproduce` は Ollama を使いません。コミット済みの raw 判定（eval/*.jsonl）から、すべてのまとめ（eval/*.md）、数値（eval/*_numbers.json）、図を作り直します。この README は docs/readme_template.md の二重波括弧の欄を、スクリプトの出力（eval/reanalysis_numbers.json と eval/keigo_followup_posthoc.json）で埋めて生成しており、手で書いた数字はありません。tests/test_readme_numbers.py が、README がテンプレートと出力から再生成したものと一致すること、テンプレートに数値が直接書かれていないことを確かめます。CI（.github/workflows/ci.yml）は、テストと `make check` を毎回実行します。
 
 モデルを呼ぶ実験（`src/run_*.py`）には Ollama と該当モデルが必要です。GPU での実行には `colab/` のノートブックを使いました。外部 API は使っていません。
 

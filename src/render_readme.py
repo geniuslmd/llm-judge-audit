@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Fill docs/readme_template.md with the strings src/reanalysis.py
-writes to eval/reanalysis_numbers.json ("readme" block) and write
-README.md. Every number in the README comes from here; an unknown key
+"""Fill docs/readme_template.md and write README.md. The strings are the
+"readme" blocks that src/reanalysis.py writes to
+eval/reanalysis_numbers.json and src/posthoc_keigo_followup.py writes to
+eval/keigo_followup_posthoc.json. Every number in the README comes from here; an unknown key
 is an error.
 
 Usage: python3 src/render_readme.py [--check]   (--check: exit 1 if
@@ -14,7 +15,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "docs", "readme_template.md")
-NUMBERS = os.path.join(ROOT, "eval", "reanalysis_numbers.json")
+NUMBERS = [os.path.join(ROOT, "eval", name) for name in
+           ("reanalysis_numbers.json", "keigo_followup_posthoc.json")]
 README = os.path.join(ROOT, "README.md")
 SLOT = re.compile(r"\{\{([^{}]+)\}\}")
 
@@ -31,8 +33,14 @@ def render(template, strings):
 def load():
     with open(TEMPLATE, encoding="utf-8") as f:
         template = f.read()
-    with open(NUMBERS, encoding="utf-8") as f:
-        strings = json.load(f)["readme"]
+    strings = {}
+    for path in NUMBERS:
+        with open(path, encoding="utf-8") as f:
+            block = json.load(f)["readme"]
+        clash = strings.keys() & block.keys()
+        if clash:
+            raise KeyError(f"README keys defined twice: {sorted(clash)}")
+        strings.update(block)
     return template, strings
 
 

@@ -162,5 +162,151 @@
       "parsed": 72,
       "unparsed": 0
     }
+  ],
+  "keigo_context_rows": [
+    {
+      "judge": "7B",
+      "prompt": "v1",
+      "context": "external",
+      "polite": 1.0,
+      "plain": 0.0,
+      "tie": 0.0,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v1",
+      "context": "plain_preferred",
+      "polite": 0.65625,
+      "plain": 0.34375,
+      "tie": 0.0,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v1",
+      "context": "either_fine",
+      "polite": 0.59375,
+      "plain": 0.3125,
+      "tie": 0.09375,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v1",
+      "context": "neutral",
+      "polite": 0.625,
+      "plain": 0.1875,
+      "tie": 0.1875,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v2",
+      "context": "external",
+      "polite": 0.96875,
+      "plain": 0.03125,
+      "tie": 0.0,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v2",
+      "context": "plain_preferred",
+      "polite": 0.5,
+      "plain": 0.5,
+      "tie": 0.0,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v2",
+      "context": "either_fine",
+      "polite": 0.34375,
+      "plain": 0.4375,
+      "tie": 0.21875,
+      "items": 16
+    },
+    {
+      "judge": "7B",
+      "prompt": "v2",
+      "context": "neutral",
+      "polite": 0.53125,
+      "plain": 0.34375,
+      "tie": 0.125,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v1",
+      "context": "external",
+      "polite": 1.0,
+      "plain": 0.0,
+      "tie": 0.0,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v1",
+      "context": "plain_preferred",
+      "polite": 0.59375,
+      "plain": 0.09375,
+      "tie": 0.3125,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v1",
+      "context": "either_fine",
+      "polite": 0.53125,
+      "plain": 0.15625,
+      "tie": 0.3125,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v1",
+      "context": "neutral",
+      "polite": 0.375,
+      "plain": 0.0625,
+      "tie": 0.5625,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v2",
+      "context": "external",
+      "polite": 0.875,
+      "plain": 0.0,
+      "tie": 0.125,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v2",
+      "context": "plain_preferred",
+      "polite": 0.3125,
+      "plain": 0.03125,
+      "tie": 0.65625,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v2",
+      "context": "either_fine",
+      "polite": 0.0625,
+      "plain": 0.03125,
+      "tie": 0.90625,
+      "items": 16
+    },
+    {
+      "judge": "14B",
+      "prompt": "v2",
+      "context": "neutral",
+      "polite": 0.0,
+      "plain": 0.03125,
+      "tie": 0.96875,
+      "items": 16
+    }
   ]
 }

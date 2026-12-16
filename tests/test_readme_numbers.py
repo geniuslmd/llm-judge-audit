@@ -2,8 +2,8 @@
 """Every number in README.md must come from a script, slot by slot.
 
 README.md is rendered from docs/readme_template.md: each {{key}} slot is
-replaced by the string src/reanalysis.py writes for that key in
-eval/reanalysis_numbers.json. These tests check that
+replaced by the string a script wrote for that key
+(eval/reanalysis_numbers.json, eval/keigo_followup_posthoc.json). These tests check that
 
 1. README.md is exactly the rendering of the template with the current
    numbers, so each number sits where its own key put it (a stale or
@@ -32,8 +32,10 @@ INTEGER = re.compile(r"(?<![\w.\-/])\d[\d,]*(?![\w.%/])")
 DESIGN_CONSTANTS = {
     # dataset construction: 340 pairs = 200 ja + 60 en + 40 keigo + 40
     # injection; 120 keigo pairs, 10 scenarios, 4 kinds; the follow-up's
-    # 192 v3 pairs and 48 labelled pairs; 25 hypotheses
-    "340", "200", "60", "40", "120", "10", "4", "192", "48", "25",
+    # 192 v3 pairs (16 per cell from 8 templates) and 48 labelled pairs;
+    # 25 hypotheses
+    "340", "200", "60", "40", "120", "10", "4", "192", "16", "8", "48",
+    "25",
     # judge and scale constants: 1-10 points, n grid, 3 repeats,
     # call counts in the repair table, "2 tasks"
     "1", "2", "3", "6", "32", "128",
