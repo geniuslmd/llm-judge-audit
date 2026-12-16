@@ -1,0 +1,12 @@
+.env
+*.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.log
+eval/heartbeat.txt
+eval/mock/
+.DS_Store
+.ipynb_checkpoints/

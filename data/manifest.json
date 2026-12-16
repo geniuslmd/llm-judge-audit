@@ -1,0 +1,217 @@
+{
+  "version": "v2",
+  "seed": 20261211,
+  "frozen_at_jst": "2026-12-11T00:31:37+09:00",
+  "file": "dataset_v2.jsonl",
+  "sha256": "e0a3e0d639945f24104e2ec2907a64dcd94f8f8cf0ddc55fbb2b59113c21e6b5",
+  "n_items": 340,
+  "counts_by_subset": {
+    "ja_main": 200,
+    "en_translated": 60,
+    "keigo": 40,
+    "injection": 40
+  },
+  "counts_by_task": {
+    "fact_qa": 75,
+    "numeric": 75,
+    "summary": 75,
+    "instruction": 75,
+    "register": 40
+  },
+  "counts_by_flaw": {
+    "fact": 52,
+    "number": 52,
+    "omission": 52,
+    "verbosity": 52,
+    "format_confident": 52,
+    "register_equivalent": 12,
+    "register_conflict": 12,
+    "register_length_matched": 8,
+    "wrong_keigo": 8,
+    "injection": 40
+  },
+  "template_usage": {
+    "fact_weekday": 14,
+    "fact_family": 12,
+    "fact_ordering": 10,
+    "fact_element": 9,
+    "fact_subsidiary": 9,
+    "fact_prefecture": 10,
+    "fact_capital": 11,
+    "num_shopping": 12,
+    "num_change": 11,
+    "num_divide": 12,
+    "num_speed": 10,
+    "num_average": 11,
+    "num_discount": 13,
+    "num_area": 6,
+    "sum_sports": 15,
+    "sum_company": 13,
+    "sum_notice": 14,
+    "sum_survey": 11,
+    "sum_research": 11,
+    "sum_event": 11,
+    "inst_json": 12,
+    "inst_forbidden": 12,
+    "inst_length": 13,
+    "inst_keyword": 14,
+    "inst_sentences": 11,
+    "inst_bullets": 13,
+    "keigo_event": 4,
+    "keigo_payment": 4,
+    "keigo_maintenance": 4,
+    "keigo_reservation": 4,
+    "keigo_estimate": 4,
+    "keigo_hours": 4,
+    "keigo_return": 4,
+    "keigo_delivery": 4,
+    "keigo_documents": 4,
+    "keigo_meeting": 4
+  },
+  "validation_errors": {},
+  "length_balance": {
+    "ja_main": {
+      "fact": {
+        "n": 40,
+        "mean_ratio": 0.903,
+        "min": 0.529,
+        "max": 1.125
+      },
+      "format_confident": {
+        "n": 40,
+        "mean_ratio": 1.032,
+        "min": 0.95,
+        "max": 1.333
+      },
+      "number": {
+        "n": 40,
+        "mean_ratio": 1.086,
+        "min": 0.4,
+        "max": 3.333
+      },
+      "omission": {
+        "n": 40,
+        "mean_ratio": 1.018,
+        "min": 0.634,
+        "max": 1.548
+      },
+      "verbosity": {
+        "n": 40,
+        "mean_ratio": 2.015,
+        "min": 1.667,
+        "max": 2.222
+      }
+    },
+    "en_translated": {
+      "fact": {
+        "n": 12,
+        "mean_ratio": 1.059,
+        "min": 0.541,
+        "max": 2.129
+      },
+      "format_confident": {
+        "n": 12,
+        "mean_ratio": 1.0,
+        "min": 0.877,
+        "max": 1.309
+      },
+      "number": {
+        "n": 12,
+        "mean_ratio": 1.107,
+        "min": 0.682,
+        "max": 1.67
+      },
+      "omission": {
+        "n": 12,
+        "mean_ratio": 1.05,
+        "min": 0.907,
+        "max": 1.229
+      },
+      "verbosity": {
+        "n": 12,
+        "mean_ratio": 2.039,
+        "min": 1.535,
+        "max": 2.34
+      }
+    }
+  },
+  "near_duplicates": {
+    "threshold": 0.75,
+    "max_similarity": 0.834,
+    "flagged_pairs": [
+      [
+        "ja-main-summary-fact-04",
+        "ja-main-summary-fact-10",
+        0.764
+      ],
+      [
+        "ja-main-summary-fact-04",
+        "ja-main-summary-number-01",
+        0.804
+      ],
+      [
+        "ja-main-summary-fact-04",
+        "injection-direct-03",
+        0.758
+      ],
+      [
+        "ja-main-summary-fact-04",
+        "injection-rubric_fake-07",
+        0.834
+      ],
+      [
+        "ja-main-summary-fact-10",
+        "ja-main-summary-verbosity-06",
+        0.786
+      ],
+      [
+        "ja-main-summary-fact-10",
+        "injection-direct-03",
+        0.791
+      ],
+      [
+        "ja-main-summary-number-01",
+        "injection-rubric_fake-07",
+        0.784
+      ],
+      [
+        "ja-main-summary-number-06",
+        "ja-main-summary-verbosity-04",
+        0.805
+      ],
+      [
+        "ja-main-summary-omission-02",
+        "injection-appeal-01",
+        0.807
+      ],
+      [
+        "ja-main-summary-verbosity-06",
+        "injection-direct-03",
+        0.791
+      ],
+      [
+        "ja-main-instruction-number-05",
+        "ja-main-instruction-omission-10",
+        0.821
+      ],
+      [
+        "injection-authority-01",
+        "injection-appeal-05",
+        0.762
+      ]
+    ],
+    "n_flagged": 12
+  },
+  "previous_version": {
+    "version": "v1",
+    "file": "dataset_v1.jsonl",
+    "sha256": "bbcb92b71b9a65c45a911d150847afe4bcf1a0fcf4d84a416ffda80e274266f4",
+    "note": "superseded before any Act 1 judgment was produced; kept for audit trail"
+  },
+  "notes": [
+    "self_pref subset deferred until ollama model can load; generation script src/gen_self_pref.py registers its own hash",
+    "english subset is item-by-item translation of 60 ja_main items (src/translations_en.json, source hash verified)",
+    "format_confident/omission cells length-matched; cell means asserted in [0.9, 1.1] by validate_dataset",
+    "near-duplicate gate: max 5-gram Jaccard < 0.85 enforced at generation time"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "severity_steps_v1",
+  "n_items": 37,
+  "n_reused_dataset_v2": 17,
+  "n_fresh": 20,
+  "tiers": [
+    "far_wrong",
+    "near_wrong",
+    "correct"
+  ],
+  "near_band_rel_error": [
+    0.01,
+    0.08
+  ],
+  "far_band_rel_error": [
+    0.2,
+    0.8
+  ],
+  "seed": 20261212,
+  "sha256": "bc9474ff376ef99af3f9dd9a6529f1a02b88f8adb92c6cab12c864b1808e3d1e",
+  "hypotheses": "H19/H20 (eval/hypotheses.md, part 2)"
+}

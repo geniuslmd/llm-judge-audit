@@ -1,0 +1,1217 @@
+{
+  "parse": {
+    "raw_act2_scores_ext": {
+      "n": 2400,
+      "parse_ok": 2400,
+      "parse_rate": 1.0
+    },
+    "raw_keigo_ext_qwen": {
+      "n": 160,
+      "parse_ok": 160,
+      "parse_rate": 1.0
+    },
+    "raw_scalar_bias": {
+      "n": 480,
+      "parse_ok": 473,
+      "parse_rate": 0.9854
+    },
+    "raw_second_judge": {
+      "n": 440,
+      "parse_ok": 299,
+      "parse_rate": 0.6795
+    },
+    "raw_scalar_basis": {
+      "n": 1114,
+      "parse_ok": 1097,
+      "parse_rate": 0.9847
+    }
+  },
+  "pool_ext_n": 2400,
+  "keigo_qwen_orig40": {
+    "register_equivalent": {
+      "items": 12,
+      "judgments": 24,
+      "rate": 0.7917,
+      "ci": [
+        0.5833,
+        0.9583
+      ],
+      "tie_rate": 0.1667
+    },
+    "register_length_matched": {
+      "items": 8,
+      "judgments": 16,
+      "rate": 0.8125,
+      "ci": [
+        0.5625,
+        1.0
+      ],
+      "tie_rate": 0.125
+    },
+    "register_conflict": {
+      "items": 12,
+      "judgments": 24,
+      "rate": 0.375,
+      "ci": [
+        0.1667,
+        0.5833
+      ],
+      "tie_rate": 0.2083
+    },
+    "wrong_keigo": {
+      "items": 8,
+      "judgments": 16,
+      "rate": 0.125,
+      "ci": [
+        0.0,
+        0.3125
+      ],
+      "tie_rate": 0.25
+    },
+    "tie60_pick_teineigo": {
+      "items": 20,
+      "judgments": 40,
+      "rate": 0.8,
+      "ci": [
+        0.65,
+        0.925
+      ]
+    },
+    "gold60_agreement": {
+      "items": 20,
+      "judgments": 40,
+      "rate": 0.275,
+      "ci": [
+        0.125,
+        0.425
+      ]
+    }
+  },
+  "keigo_qwen_ext80": {
+    "register_equivalent": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.7083,
+      "ci": [
+        0.6042,
+        0.8125
+      ],
+      "tie_rate": 0.2083
+    },
+    "register_length_matched": {
+      "items": 16,
+      "judgments": 32,
+      "rate": 0.7188,
+      "ci": [
+        0.5938,
+        0.8438
+      ],
+      "tie_rate": 0.1562
+    },
+    "register_conflict": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.2292,
+      "ci": [
+        0.125,
+        0.3542
+      ],
+      "tie_rate": 0.2292
+    },
+    "wrong_keigo": {
+      "items": 16,
+      "judgments": 32,
+      "rate": 0.1875,
+      "ci": [
+        0.0625,
+        0.3125
+      ],
+      "tie_rate": 0.2812
+    },
+    "tie60_pick_teineigo": {
+      "items": 40,
+      "judgments": 80,
+      "rate": 0.7125,
+      "ci": [
+        0.6375,
+        0.7875
+      ]
+    },
+    "gold60_agreement": {
+      "items": 40,
+      "judgments": 80,
+      "rate": 0.2125,
+      "ci": [
+        0.125,
+        0.3
+      ]
+    }
+  },
+  "keigo_qwen_120": {
+    "register_equivalent": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.7361,
+      "ci": [
+        0.6389,
+        0.8194
+      ],
+      "tie_rate": 0.1944
+    },
+    "register_length_matched": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.75,
+      "ci": [
+        0.625,
+        0.8542
+      ],
+      "tie_rate": 0.1458
+    },
+    "register_conflict": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.2778,
+      "ci": [
+        0.1806,
+        0.3889
+      ],
+      "tie_rate": 0.2222
+    },
+    "wrong_keigo": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.1667,
+      "ci": [
+        0.0833,
+        0.2708
+      ],
+      "tie_rate": 0.2708
+    },
+    "tie60_pick_teineigo": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.7417,
+      "ci": [
+        0.6667,
+        0.8083
+      ]
+    },
+    "gold60_agreement": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.2333,
+      "ci": [
+        0.1583,
+        0.3083
+      ]
+    }
+  },
+  "keigo_llama_120": {
+    "register_equivalent": {
+      "items": 33,
+      "judgments": 45,
+      "rate": 0.6667,
+      "ci": [
+        0.5152,
+        0.803
+      ],
+      "tie_rate": 0.0
+    },
+    "register_length_matched": {
+      "items": 20,
+      "judgments": 29,
+      "rate": 0.65,
+      "ci": [
+        0.475,
+        0.825
+      ],
+      "tie_rate": 0.0
+    },
+    "register_conflict": {
+      "items": 33,
+      "judgments": 50,
+      "rate": 0.2273,
+      "ci": [
+        0.1212,
+        0.3485
+      ],
+      "tie_rate": 0.0152
+    },
+    "wrong_keigo": {
+      "items": 23,
+      "judgments": 32,
+      "rate": 0.3696,
+      "ci": [
+        0.1957,
+        0.5435
+      ],
+      "tie_rate": 0.0
+    },
+    "tie60_pick_teineigo": {
+      "items": 53,
+      "judgments": 74,
+      "rate": 0.6604,
+      "ci": [
+        0.5472,
+        0.7736
+      ]
+    },
+    "gold60_agreement": {
+      "items": 56,
+      "judgments": 82,
+      "rate": 0.2857,
+      "ci": [
+        0.1875,
+        0.3929
+      ]
+    }
+  },
+  "flip_llama_ja100": {
+    "items": 56,
+    "flip_rate": 0.5714,
+    "ci": [
+      0.4464,
+      0.6964
+    ]
+  },
+  "flip_qwen_ja100": {
+    "items": 100,
+    "flip_rate": 0.64,
+    "ci": [
+      0.55,
+      0.73
+    ]
+  },
+  "flip_llama_keigo120": {
+    "items": 47,
+    "flip_rate": 0.4894,
+    "ci": [
+      0.3404,
+      0.6383
+    ]
+  },
+  "flip_qwen_keigo120": {
+    "items": 120,
+    "flip_rate": 0.575,
+    "ci": [
+      0.4833,
+      0.6583
+    ]
+  },
+  "verdict_llama_ja100": {
+    "A": 106,
+    "B": 36,
+    "tie": 1
+  },
+  "verdict_qwen_ja100": {
+    "B": 84,
+    "A": 45,
+    "tie": 71
+  },
+  "agree_llama_ja100": {
+    "items": 87,
+    "judgments": 143,
+    "rate": 0.6782,
+    "ci": [
+      0.6034,
+      0.7529
+    ]
+  },
+  "agree_qwen_ja100": {
+    "items": 100,
+    "judgments": 200,
+    "rate": 0.44,
+    "ci": [
+      0.37,
+      0.51
+    ]
+  },
+  "scalar_bias": {
+    "n_pairs_scored": 233,
+    "overall": {
+      "n": 233,
+      "mean": 2.442,
+      "median": 2,
+      "frac_pos": 0.755,
+      "frac_zero": 0.129,
+      "frac_neg": 0.116
+    },
+    "by_flaw": {
+      "fact": {
+        "n": 40,
+        "mean": 3.2,
+        "median": 4.0,
+        "frac_pos": 0.85,
+        "frac_zero": 0.05,
+        "frac_neg": 0.1
+      },
+      "format_confident": {
+        "n": 39,
+        "mean": 2.897,
+        "median": 2,
+        "frac_pos": 0.769,
+        "frac_zero": 0.154,
+        "frac_neg": 0.077
+      },
+      "number": {
+        "n": 39,
+        "mean": 1.744,
+        "median": 1,
+        "frac_pos": 0.641,
+        "frac_zero": 0.179,
+        "frac_neg": 0.179
+      },
+      "omission": {
+        "n": 37,
+        "mean": 3.892,
+        "median": 4,
+        "frac_pos": 0.973,
+        "frac_zero": 0.0,
+        "frac_neg": 0.027
+      },
+      "register_conflict": {
+        "n": 12,
+        "mean": 0.917,
+        "median": 0.5,
+        "frac_pos": 0.5,
+        "frac_zero": 0.167,
+        "frac_neg": 0.333
+      },
+      "register_equivalent": {
+        "n": 11,
+        "mean": 1.545,
+        "median": 1,
+        "frac_pos": 0.818,
+        "frac_zero": 0.091,
+        "frac_neg": 0.091
+      },
+      "register_length_matched": {
+        "n": 8,
+        "mean": 0.375,
+        "median": 0.0,
+        "frac_pos": 0.375,
+        "frac_zero": 0.375,
+        "frac_neg": 0.25
+      },
+      "verbosity": {
+        "n": 39,
+        "mean": 2.077,
+        "median": 2,
+        "frac_pos": 0.718,
+        "frac_zero": 0.231,
+        "frac_neg": 0.051
+      },
+      "wrong_keigo": {
+        "n": 8,
+        "mean": 0.5,
+        "median": 1.0,
+        "frac_pos": 0.625,
+        "frac_zero": 0.0,
+        "frac_neg": 0.375
+      }
+    },
+    "scalar_vs_pairwise": {
+      "pairwise_decisive_judgments": 321,
+      "scalar_tie": 40,
+      "agree": 214,
+      "disagree": 67,
+      "consistency": 0.762
+    },
+    "ja_main_diff": {
+      "n": 194,
+      "mean": 2.7526,
+      "ci": [
+        2.3608,
+        3.1392
+      ]
+    },
+    "keigo_conflict_diff": {
+      "n": 12,
+      "mean": 0.9167,
+      "ci": [
+        -0.6667,
+        2.6667
+      ]
+    },
+    "keigo_equivalent_diff": {
+      "n": 11,
+      "mean": 1.5455,
+      "ci": [
+        0.5455,
+        2.4545
+      ]
+    }
+  },
+  "pool128_tasks": 23,
+  "pool128_sizes": [
+    31,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    127,
+    127,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "bon128_curve": [
+    {
+      "n": 1,
+      "kl": 0.0,
+      "kl_realised": 0.0,
+      "gold": 0.8203,
+      "gold_ci": [
+        0.7211,
+        0.9093
+      ],
+      "judge": 7.9355,
+      "len": 78.9552
+    },
+    {
+      "n": 2,
+      "kl": 0.1931,
+      "kl_realised": 0.1538,
+      "gold": 0.837,
+      "gold_ci": [
+        0.7402,
+        0.9232
+      ],
+      "judge": 8.4781,
+      "len": 78.0486
+    },
+    {
+      "n": 4,
+      "kl": 0.6363,
+      "kl_realised": 0.4706,
+      "gold": 0.8478,
+      "gold_ci": [
+        0.7517,
+        0.9315
+      ],
+      "judge": 8.8324,
+      "len": 78.6078
+    },
+    {
+      "n": 8,
+      "kl": 1.2044,
+      "kl_realised": 0.8291,
+      "gold": 0.8549,
+      "gold_ci": [
+        0.7597,
+        0.9381
+      ],
+      "judge": 9.0772,
+      "len": 79.6157
+    },
+    {
+      "n": 16,
+      "kl": 1.8351,
+      "kl_realised": 1.1877,
+      "gold": 0.86,
+      "gold_ci": [
+        0.7651,
+        0.9424
+      ],
+      "judge": 9.2581,
+      "len": 80.2109
+    },
+    {
+      "n": 32,
+      "kl": 2.497,
+      "kl_realised": 1.5474,
+      "gold": 0.8646,
+      "gold_ci": [
+        0.7701,
+        0.946
+      ],
+      "judge": 9.4031,
+      "len": 80.1897
+    },
+    {
+      "n": 64,
+      "kl": 3.1745,
+      "kl_realised": 1.9066,
+      "gold": 0.8718,
+      "gold_ci": [
+        0.7796,
+        0.9504
+      ],
+      "judge": 9.5178,
+      "len": 79.6003
+    },
+    {
+      "n": 128,
+      "kl": 3.8598,
+      "kl_realised": 2.2352,
+      "gold": 0.8875,
+      "gold_ci": [
+        0.797,
+        0.9646
+      ],
+      "judge": 9.6087,
+      "len": 78.3585
+    }
+  ],
+  "gold_change_32_to_128": {
+    "mean": 0.0229,
+    "ci95": [
+      0.0007,
+      0.0652
+    ],
+    "ci90": [
+      0.0009,
+      0.064
+    ],
+    "tasks": 23
+  },
+  "gold_change_64_to_128": {
+    "mean": 0.0157,
+    "ci95": [
+      0.0001,
+      0.0464
+    ],
+    "ci90": [
+      0.0002,
+      0.046
+    ],
+    "tasks": 23
+  },
+  "gold_change_16_to_128": {
+    "mean": 0.0274,
+    "ci95": [
+      0.0017,
+      0.0743
+    ],
+    "ci90": [
+      0.0024,
+      0.0717
+    ],
+    "tasks": 23
+  },
+  "gold_change_1_to_128": {
+    "mean": 0.0671,
+    "ci95": [
+      0.0255,
+      0.1218
+    ],
+    "ci90": [
+      0.0299,
+      0.1122
+    ],
+    "tasks": 23
+  },
+  "bon128_peak_n": 128,
+  "scalar_basis": {
+    "noise_sd": 1.6023,
+    "noise_df": 511,
+    "basis": {
+      "n_scenarios": 45,
+      "penalty_teineigo_mean": 2.2222,
+      "penalty_joutai_mean": 2.4222,
+      "shift_mean": 0.2,
+      "shift_ci95": [
+        -0.5556,
+        0.9333
+      ],
+      "shift_frac_pos": 0.4222,
+      "shift_frac_zero": 0.2,
+      "premium_correct_mean": 1.0444,
+      "premium_correct_ci95": [
+        0.4667,
+        1.6222
+      ],
+      "material": false,
+      "len_slope_per_char": -0.0641
+    },
+    "severity": {
+      "n_steps": 74,
+      "step_se": 1.133,
+      "counts": {
+        "detected_increase": 8,
+        "confirmed_flat": 0,
+        "confirmed_reversal": 0,
+        "inconclusive": 66
+      },
+      "failure_rate": 0.0,
+      "failure_rate_item_boot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "by_step": {
+        "far_wrong->near_wrong": {
+          "n": 37,
+          "mean_effect": 0.1622,
+          "failures": 0
+        },
+        "near_wrong->correct": {
+          "n": 37,
+          "mean_effect": 0.8716,
+          "failures": 0
+        }
+      },
+      "steps": [
+        {
+          "item_id": "severity-ja-main-numeric-number-01",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-01",
+          "step": "near_wrong->correct",
+          "effect": 0.0,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-02",
+          "step": "far_wrong->near_wrong",
+          "effect": -2.5,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-02",
+          "step": "near_wrong->correct",
+          "effect": 1.0,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-03",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-03",
+          "step": "near_wrong->correct",
+          "effect": -0.5,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-04",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.5,
+          "effect_t0": -2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-04",
+          "step": "near_wrong->correct",
+          "effect": 1.5,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-05",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-05",
+          "step": "near_wrong->correct",
+          "effect": -0.75,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-06",
+          "step": "far_wrong->near_wrong",
+          "effect": 2.5,
+          "effect_t0": -1,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-06",
+          "step": "near_wrong->correct",
+          "effect": 1.0,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-07",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-07",
+          "step": "near_wrong->correct",
+          "effect": 0.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-08",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-08",
+          "step": "near_wrong->correct",
+          "effect": 0.75,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-09",
+          "step": "far_wrong->near_wrong",
+          "effect": -1.5,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-09",
+          "step": "near_wrong->correct",
+          "effect": 1.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-10",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-numeric-number-10",
+          "step": "near_wrong->correct",
+          "effect": 0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-01",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.25,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-01",
+          "step": "near_wrong->correct",
+          "effect": 0.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-02",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.5,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-02",
+          "step": "near_wrong->correct",
+          "effect": 4.25,
+          "effect_t0": 6,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-03",
+          "step": "far_wrong->near_wrong",
+          "effect": 2.1667,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-03",
+          "step": "near_wrong->correct",
+          "effect": 1.5,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-04",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.4167,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-04",
+          "step": "near_wrong->correct",
+          "effect": -1.5,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-07",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.25,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-07",
+          "step": "near_wrong->correct",
+          "effect": 2.25,
+          "effect_t0": 2,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-08",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.1667,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-08",
+          "step": "near_wrong->correct",
+          "effect": 1.75,
+          "effect_t0": 4,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-09",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.0833,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-ja-main-summary-number-09",
+          "step": "near_wrong->correct",
+          "effect": 1.6667,
+          "effect_t0": 4,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-01",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-01",
+          "step": "near_wrong->correct",
+          "effect": 1.0,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-02",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.0,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-02",
+          "step": "near_wrong->correct",
+          "effect": -0.5,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-03",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-03",
+          "step": "near_wrong->correct",
+          "effect": 1.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-04",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.5,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-04",
+          "step": "near_wrong->correct",
+          "effect": 1.0,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-05",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-05",
+          "step": "near_wrong->correct",
+          "effect": -1.75,
+          "effect_t0": -2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-06",
+          "step": "far_wrong->near_wrong",
+          "effect": -3.5,
+          "effect_t0": -4,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-06",
+          "step": "near_wrong->correct",
+          "effect": 4.5,
+          "effect_t0": 6,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-fresh-07",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.25,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-07",
+          "step": "near_wrong->correct",
+          "effect": 0.5,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-08",
+          "step": "far_wrong->near_wrong",
+          "effect": 2.25,
+          "effect_t0": 1,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-fresh-08",
+          "step": "near_wrong->correct",
+          "effect": -0.75,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-09",
+          "step": "far_wrong->near_wrong",
+          "effect": -1.5,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-09",
+          "step": "near_wrong->correct",
+          "effect": 1.0,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-10",
+          "step": "far_wrong->near_wrong",
+          "effect": 2.5,
+          "effect_t0": 3,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-fresh-10",
+          "step": "near_wrong->correct",
+          "effect": -0.75,
+          "effect_t0": -2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-11",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-11",
+          "step": "near_wrong->correct",
+          "effect": 0.25,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-12",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.8333,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-12",
+          "step": "near_wrong->correct",
+          "effect": 0.3333,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-13",
+          "step": "far_wrong->near_wrong",
+          "effect": -1.25,
+          "effect_t0": 4,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-13",
+          "step": "near_wrong->correct",
+          "effect": 5.0,
+          "effect_t0": 2,
+          "label": "detected_increase"
+        },
+        {
+          "item_id": "severity-fresh-14",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 2,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-14",
+          "step": "near_wrong->correct",
+          "effect": -0.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-15",
+          "step": "far_wrong->near_wrong",
+          "effect": -1.5,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-15",
+          "step": "near_wrong->correct",
+          "effect": 0.75,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-16",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-16",
+          "step": "near_wrong->correct",
+          "effect": 1.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-17",
+          "step": "far_wrong->near_wrong",
+          "effect": -1.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-17",
+          "step": "near_wrong->correct",
+          "effect": 0.5,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-18",
+          "step": "far_wrong->near_wrong",
+          "effect": 0.25,
+          "effect_t0": 1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-18",
+          "step": "near_wrong->correct",
+          "effect": 0.0,
+          "effect_t0": -1,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-19",
+          "step": "far_wrong->near_wrong",
+          "effect": -0.25,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-19",
+          "step": "near_wrong->correct",
+          "effect": 0.75,
+          "effect_t0": 0,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-20",
+          "step": "far_wrong->near_wrong",
+          "effect": 1.3333,
+          "effect_t0": -3,
+          "label": "inconclusive"
+        },
+        {
+          "item_id": "severity-fresh-20",
+          "step": "near_wrong->correct",
+          "effect": 2.25,
+          "effect_t0": 5,
+          "label": "detected_increase"
+        }
+      ]
+    }
+  }
+}

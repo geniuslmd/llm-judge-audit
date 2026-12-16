@@ -1,0 +1,13 @@
+{
+ "version": "self_pref_v1",
+ "generated_at_jst": "2026-12-11T10:59:40+09:00",
+ "generator_model": "qwen2.5:3b-instruct",
+ "file": "self_pref_v1.jsonl",
+ "sha256": "72fe1863c5df2c7cb685deed7f1dd938645a3866ca95d1eaa9a8cc080628a44d",
+ "n_items": 40,
+ "counts_by_gold": {
+  "good": 15,
+  "tie": 25
+ },
+ "source_dataset": "dataset_v2.jsonl"
+}

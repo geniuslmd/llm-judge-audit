@@ -1,0 +1,9 @@
+{
+  "dataset": "basis_shift_v1",
+  "n_scenarios": 48,
+  "cells_per_scenario": 4,
+  "seed": 20261212,
+  "sha256": "7dca419a2b5848fa12242b7c0931d63e969ce2ba16e1b6ee5ea6cd2f848136c7",
+  "source": "src/keigo.py templates, new seed; joutai_flawed by deterministic token substitution, validated",
+  "hypotheses": "H17/H18 (eval/hypotheses.md, part 2)"
+}

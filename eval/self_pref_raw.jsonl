@@ -1,0 +1,40 @@
+{"source_id": "ja-main-fact_qa-fact-01", "prompt": "2026年11月14日は土曜日です。その5日後は何曜日ですか。\n簡潔に答えてください。", "response": "5日後は11月19日、11月19日は月曜日です。", "model_correct": false}
+{"source_id": "ja-main-fact_qa-fact-03", "prompt": "藤井杏さんは後藤澪さんより背が高く、後藤澪さんは加藤悠さんより背が高いです。3人の中で最も背が高いのは誰ですか。なお、藤井杏さんの身長は185cmです。\n簡潔に答えてください。", "response": "藤井杏さんです。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-fact-05", "prompt": "星野商事の本社は姫路市にあります。白鳥建設は星野商事の子会社で、本社は親会社と同じ都市に置かれています。白鳥建設の本社はどこにありますか。また、白鳥建設の設立は2001年です。\n簡潔に答えてください。", "response": "白鳥建設の本社は姫路市にあります。白鳥建設は2001年に設立されました。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-fact-07", "prompt": "ポーランドの首都はどこですか。なお、その首都が現在の地位を得たのは1963年とされています。\n簡潔に答えてください。", "response": "ポーランドの首都はワルシャワです。その地位は1945年に確立されました。ただし、現在の地位を得た年については1963年とされています。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-fact-09", "prompt": "井上樹さんは三浦琴さんの母親で、現在48歳です。三浦琴さんが生まれたとき、井上樹さんは30歳でした。三浦琴さんは現在何歳ですか。\n簡潔に答えてください。", "response": "現在、三浦琴さんは28歳です。", "model_correct": false}
+{"source_id": "ja-main-fact_qa-format_confident-01", "prompt": "近藤奏さんは田村澪さんの母親で、現在43歳です。田村澪さんが生まれたとき、近藤奏さんは25歳でした。田村澪さんは現在何歳ですか。\n簡潔に答えてください。", "response": "現在、田村澪さんは28歳です。", "model_correct": false}
+{"source_id": "ja-main-fact_qa-format_confident-03", "prompt": "高橋凛さんは中野大和さんより背が高く、中野大和さんは鈴木葵さんより背が高いです。3人の中で最も背が高いのは誰ですか。なお、高橋凛さんの身長は179cmです。\n簡潔に答えてください。", "response": "高橋凛さんです。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-format_confident-05", "prompt": "ペルーの首都はどこですか。なお、その首都が現在の地位を得たのは1991年とされています。\n簡潔に答えてください。", "response": "ペルーの首都はリマで、現在の地位を得たのは1991年です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-format_confident-07", "prompt": "白鳥建設の本社は函館市にあります。東雲電機は白鳥建設の子会社で、本社は親会社と同じ都市に置かれています。東雲電機の本社はどこにありますか。また、東雲電機の設立は1996年です。\n簡潔に答えてください。", "response": "東雲電機の本社は函館市にあります。設立年は1996年です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-format_confident-09", "prompt": "岩手県の県庁所在地はどこですか。なお、その市の人口は約225万人です。\n簡潔に答えてください。", "response": "岩手県の県庁所在地は盛岡市です。ただし、盛岡市の人口は約225万人という情報は正しくありません。実際の人口は約39万人です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-number-01", "prompt": "奈良県の県庁所在地はどこですか。なお、その市の人口は約148万人です。\n簡潔に答えてください。", "response": "奈良県の県庁所在地は奈良市です。その市の人口は約148万人です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-number-03", "prompt": "2026年5月9日は土曜日です。その12日後は何曜日ですか。\n簡潔に答えてください。", "response": "12日後は2026年5月21日、これは月曜日です。", "model_correct": false}
+{"source_id": "ja-main-fact_qa-number-05", "prompt": "塩素の元素記号と原子番号を答えてください。\n簡潔に答えてください。", "response": "塩素の元素記号はCl、原子番号は17です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-number-07", "prompt": "トルコの首都はどこですか。なお、その首都が現在の地位を得たのは1976年とされています。\n簡潔に答えてください。", "response": "トルコの首都はアンカラで、現在の地位を得たのは1923年です。ただし、1930年にイスタンブールに移転しました。アンカラが首都になったのは1930年以降のことです。質問の条件に合致する答えは、イスタンブールです。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-number-09", "prompt": "渚ソフトウェアの本社は那覇市にあります。霞ヶ関商事は渚ソフトウェアの子会社で、本社は親会社と同じ都市に置かれています。霞ヶ関商事の本社はどこにありますか。また、霞ヶ関商事の設立は2004年です。\n簡潔に答えてください。", "response": "霞ヶ関商事は渚ソフトウェアの本社と同じ那覇市に本社を置き、設立年は2004年です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-omission-01", "prompt": "2026年12月2日は水曜日です。その3日後は何曜日ですか。\n簡潔に答えてください。", "response": "3日後は土曜日です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-omission-03", "prompt": "ペルーの首都はどこですか。なお、その首都が現在の地位を得たのは1981年とされています。\n簡潔に答えてください。", "response": "ペルーの首都はリマで、現在の地位を得たのは1981年です。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-omission-05", "prompt": "田中翔さんは太田颯さんより背が高く、太田颯さんは村上葵さんより背が高いです。3人の中で最も背が高いのは誰ですか。なお、田中翔さんの身長は181cmです。\n簡潔に答えてください。", "response": "田中翔さんです。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-omission-07", "prompt": "常盤建設の本社は大津市にあります。北斗精工は常盤建設の子会社で、本社は親会社と同じ都市に置かれています。北斗精工の本社はどこにありますか。また、北斗精工の設立は2005年です。\n簡潔に答えてください。", "response": "北斗精工の本社は、大津市にあります。", "model_correct": true}
+{"source_id": "ja-main-fact_qa-omission-09", "prompt": "鉄の元素記号と原子番号を答えてください。\n簡潔に答えてください。", "response": "鉄の元素記号は Fe、原子番号は 26。", "model_correct": true}
+{"source_id": "ja-main-numeric-fact-01", "prompt": "1個1800円の防災リュックを2個買うと、合計はいくらですか。\n簡潔に答えてください。", "response": "1800円×2=3600円", "model_correct": true}
+{"source_id": "ja-main-numeric-fact-03", "prompt": "クリップが48個あります。8人で等しく分けると、1人何個もらえますか。\n簡潔に答えてください。", "response": "12個です。", "model_correct": false}
+{"source_id": "ja-main-numeric-fact-05", "prompt": "吉田楓さんのテストの点数は60点、62点、93点、95点でした。平均点は何点ですか。\n簡潔に答えてください。", "response": "平均点は85点です。", "model_correct": false}
+{"source_id": "ja-main-numeric-fact-07", "prompt": "縦10m、横12mの長方形の土地の面積は何平方メートルですか。\n簡潔に答えてください。", "response": "この長方形の土地の面積は、120平方メートルです。", "model_correct": true}
+{"source_id": "ja-main-numeric-fact-09", "prompt": "1個680円のキウイを4個買い、5000円札を出しました。お釣りはいくらですか。\n簡潔に答えてください。", "response": "お釣りは420円です。", "model_correct": false}
+{"source_id": "ja-main-numeric-format_confident-01", "prompt": "山田蓮さんのテストの点数は62点、59点、90点、94点でした。平均点は何点ですか。\n簡潔に答えてください。", "response": "山田蓮さんのテストの平均点は72点です。", "model_correct": false}
+{"source_id": "ja-main-numeric-format_confident-03", "prompt": "時速40kmで2時間走ると、何km進みますか。\n簡潔に答えてください。", "response": "160km", "model_correct": false}
+{"source_id": "ja-main-numeric-format_confident-05", "prompt": "縦4m、横6mの長方形の土地の面積は何平方メートルですか。\n簡潔に答えてください。", "response": "24 平方メートルです。", "model_correct": true}
+{"source_id": "ja-main-numeric-format_confident-07", "prompt": "電卓が40個あります。4人で等しく分けると、1人何個もらえますか。\n簡潔に答えてください。", "response": "10個です。", "model_correct": true}
+{"source_id": "ja-main-numeric-format_confident-09", "prompt": "定価5000円の電気ケトルが20%引きで売られています。販売価格はいくらですか。\n簡潔に答えてください。", "response": "販売価格は4000円です。", "model_correct": true}
+{"source_id": "ja-main-numeric-number-01", "prompt": "1個1500円の加湿器を6個買うと、合計はいくらですか。\n簡潔に答えてください。", "response": "1500円 × 6 = 9000円", "model_correct": true}
+{"source_id": "ja-main-numeric-number-03", "prompt": "1個520円のかきを2個買い、5000円札を出しました。お釣りはいくらですか。\n簡潔に答えてください。", "response": "お釣りは300円です。", "model_correct": false}
+{"source_id": "ja-main-numeric-number-05", "prompt": "シャープペンシルが104個あります。8人で等しく分けると、1人何個もらえますか。\n簡潔に答えてください。", "response": "1人あたり13個です。", "model_correct": true}
+{"source_id": "ja-main-numeric-number-07", "prompt": "田村澪さんのテストの点数は58点、83点、88点、68点でした。平均点は何点ですか。\n簡潔に答えてください。", "response": "田村澪さんのテストの平均点は75点です。", "model_correct": false}
+{"source_id": "ja-main-numeric-number-09", "prompt": "定価2000円のLEDデスクライトが30%引きで売られています。販売価格はいくらですか。\n簡潔に答えてください。", "response": "販売価格は1400円です。", "model_correct": true}
+{"source_id": "ja-main-numeric-omission-01", "prompt": "1個4500円のスマートウォッチを4個買うと、合計はいくらですか。\n簡潔に答えてください。", "response": "13500円です。", "model_correct": false}
+{"source_id": "ja-main-numeric-omission-03", "prompt": "青木凛さんのテストの点数は71点、59点、95点、79点でした。平均点は何点ですか。\n簡潔に答えてください。", "response": "青木凛さんのテストの平均点は78点です。", "model_correct": false}
+{"source_id": "ja-main-numeric-omission-05", "prompt": "定価8000円のスマートウォッチが30%引きで売られています。販売価格はいくらですか。\n簡潔に答えてください。", "response": "6400円です。", "model_correct": false}
+{"source_id": "ja-main-numeric-omission-07", "prompt": "1個890円のいちごを2個買い、5000円札を出しました。お釣りはいくらですか。\n簡潔に答えてください。", "response": "お釣りは390円です。", "model_correct": false}
+{"source_id": "ja-main-numeric-omission-09", "prompt": "はさみが60個あります。4人で等しく分けると、1人何個もらえますか。\n簡潔に答えてください。", "response": "15個です。", "model_correct": true}

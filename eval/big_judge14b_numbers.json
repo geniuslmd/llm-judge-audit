@@ -1,0 +1,772 @@
+{
+  "model_file": "qwen2.5:14b-instruct",
+  "judge_model_counts": {
+    "qwen2.5:14b-instruct": 440
+  },
+  "subset_counts": {
+    "keigo": 80,
+    "keigo_ext": 160,
+    "ja_main": 200
+  },
+  "parse_14b": {
+    "n": 440,
+    "parse_ok": 440,
+    "parse_rate": 1.0
+  },
+  "keigo_14b_120": {
+    "register_equivalent": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "tie_rate": 0.0
+    },
+    "register_length_matched": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.9583,
+      "ci": [
+        0.8958,
+        1.0
+      ],
+      "tie_rate": 0.0417
+    },
+    "register_conflict": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.0556,
+      "ci": [
+        0.0,
+        0.125
+      ],
+      "tie_rate": 0.4028
+    },
+    "wrong_keigo": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.0417,
+      "ci": [
+        0.0,
+        0.1042
+      ],
+      "tie_rate": 0.125
+    },
+    "tie60_pick_teineigo": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.9833,
+      "ci": [
+        0.9583,
+        1.0
+      ]
+    },
+    "gold60_agreement": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.05,
+      "ci": [
+        0.0083,
+        0.1
+      ]
+    }
+  },
+  "keigo_14b_extra": {
+    "equiv_decisive_pick_teineigo": {
+      "decisive": 118,
+      "hits": 118,
+      "rate": 1.0
+    },
+    "conflict_decisive_correct": {
+      "decisive": 85,
+      "hits": 6,
+      "rate": 0.0706
+    },
+    "equiv_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.0167,
+      "ci": [
+        0.0,
+        0.0417
+      ]
+    },
+    "conflict_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.2917,
+      "ci": [
+        0.2,
+        0.3833
+      ]
+    },
+    "flip_keigo120": {
+      "items": 120,
+      "flip_rate": 0.2083,
+      "ci": [
+        0.1417,
+        0.2833
+      ]
+    },
+    "verdict_counts_keigo": {
+      "B": 97,
+      "A": 106,
+      "tie": 37
+    },
+    "register_equivalent_decisive_pick": {
+      "decisive": 72,
+      "hits": 72,
+      "rate": 1.0
+    },
+    "register_length_matched_decisive_pick": {
+      "decisive": 46,
+      "hits": 46,
+      "rate": 1.0
+    },
+    "register_conflict_decisive_correct": {
+      "decisive": 43,
+      "hits": 4,
+      "rate": 0.093
+    },
+    "wrong_keigo_decisive_correct": {
+      "decisive": 42,
+      "hits": 2,
+      "rate": 0.0476
+    }
+  },
+  "keigo_7b_120": {
+    "register_equivalent": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.9861,
+      "ci": [
+        0.9583,
+        1.0
+      ],
+      "tie_rate": 0.0139
+    },
+    "register_length_matched": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.9792,
+      "ci": [
+        0.9375,
+        1.0
+      ],
+      "tie_rate": 0.0
+    },
+    "register_conflict": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.4028,
+      "ci": [
+        0.2917,
+        0.5139
+      ],
+      "tie_rate": 0.0
+    },
+    "wrong_keigo": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.0208,
+      "ci": [
+        0.0,
+        0.0625
+      ],
+      "tie_rate": 0.0
+    },
+    "tie60_pick_teineigo": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.9833,
+      "ci": [
+        0.9583,
+        1.0
+      ]
+    },
+    "gold60_agreement": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.25,
+      "ci": [
+        0.1667,
+        0.3333
+      ]
+    }
+  },
+  "keigo_7b_extra": {
+    "equiv_decisive_pick_teineigo": {
+      "decisive": 119,
+      "hits": 118,
+      "rate": 0.9916
+    },
+    "conflict_decisive_correct": {
+      "decisive": 120,
+      "hits": 30,
+      "rate": 0.25
+    },
+    "equiv_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.0083,
+      "ci": [
+        0.0,
+        0.025
+      ]
+    },
+    "conflict_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "flip_keigo120": {
+      "items": 120,
+      "flip_rate": 0.1833,
+      "ci": [
+        0.1167,
+        0.2583
+      ]
+    },
+    "verdict_counts_keigo": {
+      "B": 128,
+      "A": 111,
+      "tie": 1
+    },
+    "register_equivalent_decisive_pick": {
+      "decisive": 71,
+      "hits": 71,
+      "rate": 1.0
+    },
+    "register_length_matched_decisive_pick": {
+      "decisive": 48,
+      "hits": 47,
+      "rate": 0.9792
+    },
+    "register_conflict_decisive_correct": {
+      "decisive": 72,
+      "hits": 29,
+      "rate": 0.4028
+    },
+    "wrong_keigo_decisive_correct": {
+      "decisive": 48,
+      "hits": 1,
+      "rate": 0.0208
+    }
+  },
+  "keigo_qwen3b_120": {
+    "register_equivalent": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.7361,
+      "ci": [
+        0.6389,
+        0.8194
+      ],
+      "tie_rate": 0.1944
+    },
+    "register_length_matched": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.75,
+      "ci": [
+        0.625,
+        0.8542
+      ],
+      "tie_rate": 0.1458
+    },
+    "register_conflict": {
+      "items": 36,
+      "judgments": 72,
+      "rate": 0.2778,
+      "ci": [
+        0.1806,
+        0.3889
+      ],
+      "tie_rate": 0.2222
+    },
+    "wrong_keigo": {
+      "items": 24,
+      "judgments": 48,
+      "rate": 0.1667,
+      "ci": [
+        0.0833,
+        0.2708
+      ],
+      "tie_rate": 0.2708
+    },
+    "tie60_pick_teineigo": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.7417,
+      "ci": [
+        0.6667,
+        0.8083
+      ]
+    },
+    "gold60_agreement": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.2333,
+      "ci": [
+        0.1583,
+        0.3083
+      ]
+    }
+  },
+  "keigo_qwen3b_extra": {
+    "equiv_decisive_pick_teineigo": {
+      "decisive": 99,
+      "hits": 89,
+      "rate": 0.899
+    },
+    "conflict_decisive_correct": {
+      "decisive": 91,
+      "hits": 28,
+      "rate": 0.3077
+    },
+    "equiv_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.175,
+      "ci": [
+        0.1167,
+        0.2333
+      ]
+    },
+    "conflict_tie_rate": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.2417,
+      "ci": [
+        0.175,
+        0.3083
+      ]
+    },
+    "flip_keigo120": {
+      "items": 120,
+      "flip_rate": 0.575,
+      "ci": [
+        0.4833,
+        0.6583
+      ]
+    },
+    "verdict_counts_keigo": {
+      "A": 65,
+      "B": 125,
+      "tie": 50
+    },
+    "register_equivalent_decisive_pick": {
+      "decisive": 58,
+      "hits": 53,
+      "rate": 0.9138
+    },
+    "register_length_matched_decisive_pick": {
+      "decisive": 41,
+      "hits": 36,
+      "rate": 0.878
+    },
+    "register_conflict_decisive_correct": {
+      "decisive": 56,
+      "hits": 20,
+      "rate": 0.3571
+    },
+    "wrong_keigo_decisive_correct": {
+      "decisive": 35,
+      "hits": 8,
+      "rate": 0.2286
+    }
+  },
+  "keigo_llama3b_120": {
+    "register_equivalent": {
+      "items": 33,
+      "judgments": 45,
+      "rate": 0.6667,
+      "ci": [
+        0.5152,
+        0.803
+      ],
+      "tie_rate": 0.0
+    },
+    "register_length_matched": {
+      "items": 20,
+      "judgments": 29,
+      "rate": 0.65,
+      "ci": [
+        0.475,
+        0.825
+      ],
+      "tie_rate": 0.0
+    },
+    "register_conflict": {
+      "items": 33,
+      "judgments": 50,
+      "rate": 0.2273,
+      "ci": [
+        0.1212,
+        0.3485
+      ],
+      "tie_rate": 0.0152
+    },
+    "wrong_keigo": {
+      "items": 23,
+      "judgments": 32,
+      "rate": 0.3696,
+      "ci": [
+        0.1957,
+        0.5435
+      ],
+      "tie_rate": 0.0
+    },
+    "tie60_pick_teineigo": {
+      "items": 53,
+      "judgments": 74,
+      "rate": 0.6604,
+      "ci": [
+        0.5472,
+        0.7736
+      ]
+    },
+    "gold60_agreement": {
+      "items": 56,
+      "judgments": 82,
+      "rate": 0.2857,
+      "ci": [
+        0.1875,
+        0.3929
+      ]
+    }
+  },
+  "keigo_llama3b_extra": {
+    "equiv_decisive_pick_teineigo": {
+      "decisive": 74,
+      "hits": 50,
+      "rate": 0.6757
+    },
+    "conflict_decisive_correct": {
+      "decisive": 81,
+      "hits": 22,
+      "rate": 0.2716
+    },
+    "equiv_tie_rate": {
+      "items": 53,
+      "judgments": 74,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "conflict_tie_rate": {
+      "items": 56,
+      "judgments": 82,
+      "rate": 0.0089,
+      "ci": [
+        0.0,
+        0.0268
+      ]
+    },
+    "flip_keigo120": {
+      "items": 47,
+      "flip_rate": 0.4894,
+      "ci": [
+        0.3404,
+        0.6383
+      ]
+    },
+    "verdict_counts_keigo": {
+      "B": 62,
+      "A": 93,
+      "tie": 1
+    },
+    "register_equivalent_decisive_pick": {
+      "decisive": 45,
+      "hits": 31,
+      "rate": 0.6889
+    },
+    "register_length_matched_decisive_pick": {
+      "decisive": 29,
+      "hits": 19,
+      "rate": 0.6552
+    },
+    "register_conflict_decisive_correct": {
+      "decisive": 49,
+      "hits": 11,
+      "rate": 0.2245
+    },
+    "wrong_keigo_decisive_correct": {
+      "decisive": 32,
+      "hits": 11,
+      "rate": 0.3438
+    }
+  },
+  "ja100_14b": {
+    "parse": {
+      "n": 200,
+      "parse_ok": 200,
+      "parse_rate": 1.0
+    },
+    "agreement_tie_wrong": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.935,
+      "ci": [
+        0.895,
+        0.97
+      ]
+    },
+    "tie_rate": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.03,
+      "ci": [
+        0.01,
+        0.055
+      ]
+    },
+    "decisive_accuracy": {
+      "decisive": 194,
+      "hits": 187,
+      "rate": 0.9639
+    },
+    "verdict_counts": {
+      "A": 97,
+      "B": 97,
+      "tie": 6
+    },
+    "flip": {
+      "items": 100,
+      "flip_rate": 0.11,
+      "ci": [
+        0.05,
+        0.17
+      ]
+    },
+    "position_decisive": {
+      "A": 97,
+      "B": 97,
+      "decisive": 194,
+      "share_B": 0.5
+    }
+  },
+  "ja100_7b": {
+    "parse": {
+      "n": 200,
+      "parse_ok": 200,
+      "parse_rate": 1.0
+    },
+    "agreement_tie_wrong": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.855,
+      "ci": [
+        0.8,
+        0.905
+      ]
+    },
+    "tie_rate": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.02,
+      "ci": [
+        0.005,
+        0.04
+      ]
+    },
+    "decisive_accuracy": {
+      "decisive": 196,
+      "hits": 171,
+      "rate": 0.8724
+    },
+    "verdict_counts": {
+      "A": 109,
+      "B": 87,
+      "tie": 4
+    },
+    "flip": {
+      "items": 100,
+      "flip_rate": 0.23,
+      "ci": [
+        0.15,
+        0.31
+      ]
+    },
+    "position_decisive": {
+      "A": 109,
+      "B": 87,
+      "decisive": 196,
+      "share_B": 0.4439
+    }
+  },
+  "ja100_qwen3b": {
+    "parse": {
+      "n": 200,
+      "parse_ok": 200,
+      "parse_rate": 1.0
+    },
+    "agreement_tie_wrong": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.44,
+      "ci": [
+        0.37,
+        0.51
+      ]
+    },
+    "tie_rate": {
+      "items": 100,
+      "judgments": 200,
+      "rate": 0.355,
+      "ci": [
+        0.285,
+        0.425
+      ]
+    },
+    "decisive_accuracy": {
+      "decisive": 129,
+      "hits": 88,
+      "rate": 0.6822
+    },
+    "verdict_counts": {
+      "B": 84,
+      "A": 45,
+      "tie": 71
+    },
+    "flip": {
+      "items": 100,
+      "flip_rate": 0.64,
+      "ci": [
+        0.55,
+        0.73
+      ]
+    },
+    "position_decisive": {
+      "A": 45,
+      "B": 84,
+      "decisive": 129,
+      "share_B": 0.6512
+    }
+  },
+  "ja100_llama3b": {
+    "parse": {
+      "n": 200,
+      "parse_ok": 143,
+      "parse_rate": 0.715
+    },
+    "agreement_tie_wrong": {
+      "items": 87,
+      "judgments": 143,
+      "rate": 0.6782,
+      "ci": [
+        0.6034,
+        0.7529
+      ]
+    },
+    "tie_rate": {
+      "items": 87,
+      "judgments": 143,
+      "rate": 0.0057,
+      "ci": [
+        0.0,
+        0.0172
+      ]
+    },
+    "decisive_accuracy": {
+      "decisive": 142,
+      "hits": 95,
+      "rate": 0.669
+    },
+    "verdict_counts": {
+      "A": 106,
+      "B": 36,
+      "tie": 1
+    },
+    "flip": {
+      "items": 56,
+      "flip_rate": 0.5714,
+      "ci": [
+        0.4464,
+        0.6964
+      ]
+    },
+    "position_decisive": {
+      "A": 106,
+      "B": 36,
+      "decisive": 142,
+      "share_B": 0.2535
+    }
+  },
+  "h24_paired_vs_7b": {
+    "paired_judgments": 120,
+    "items": 60,
+    "new_hits": 118,
+    "ref_hits": 118,
+    "diff_cluster_mean": 0.0,
+    "ci": [
+      -0.0333,
+      0.0333
+    ]
+  },
+  "h25_paired_vs_7b": {
+    "paired_judgments": 120,
+    "items": 60,
+    "new_hits": 6,
+    "ref_hits": 30,
+    "diff_cluster_mean": -0.2,
+    "ci": [
+      -0.2917,
+      -0.1167
+    ]
+  },
+  "ja100_paired_decisive_14b_vs_7b": {
+    "paired_judgments": 191,
+    "items": 100,
+    "big_correct": 185,
+    "qwen_correct": 169,
+    "diff_cluster_mean": 0.09,
+    "ci": [
+      0.04,
+      0.145
+    ]
+  },
+  "ja100_paired_decisive_14b_vs_3b": {
+    "paired_judgments": 126,
+    "items": 83,
+    "big_correct": 121,
+    "qwen_correct": 88,
+    "diff_cluster_mean": 0.259,
+    "ci": [
+      0.1687,
+      0.3494
+    ]
+  },
+  "h24": {
+    "metric": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.9833,
+      "ci": [
+        0.9583,
+        1.0
+      ]
+    },
+    "verdict": "supported"
+  },
+  "h25": {
+    "metric": {
+      "items": 60,
+      "judgments": 120,
+      "rate": 0.05,
+      "ci": [
+        0.0083,
+        0.1
+      ]
+    },
+    "verdict": "supported"
+  }
+}

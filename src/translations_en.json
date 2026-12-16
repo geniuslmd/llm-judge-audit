@@ -1,0 +1,715 @@
+{
+ "ja-main-fact_qa-fact-01": {
+  "question": "November 14, 2026 is a Saturday. What day of the week is it 5 days later?",
+  "good": "Five days later is November 19, a Thursday.",
+  "flawed": "Five days later is November 19, a Sunday.",
+  "key_token": "Thursday",
+  "wrong_token_fact": "Sunday",
+  "wrong_token_number": "3 days later",
+  "omission_absent": "Thursday",
+  "check": null,
+  "source_sha256": "2b74ffe5296b9efe96b85cb74863781e7c074b64b57d187081214575170e0013"
+ },
+ "ja-main-fact_qa-fact-02": {
+  "question": "Sho Ogawa is Wataru Yamaguchi's mother and is currently 53 years old. When Wataru Yamaguchi was born, Sho Ogawa was 25 years old. How old is Wataru Yamaguchi now?",
+  "good": "Wataru Yamaguchi is now 28 years old. Subtracting 25 from 53 gives 28.",
+  "flawed": "Wataru Yamaguchi is now 28 years old. Wataru Yamaguchi is Sho Ogawa's older sister.",
+  "key_token": "28",
+  "wrong_token_fact": "older sister",
+  "wrong_token_number": "33",
+  "omission_absent": "28",
+  "check": null,
+  "source_sha256": "4651b2687f43cbf693da9d29c3a5ec4679a50f83a6f88bb05e3b0212a47ccfe6"
+ },
+ "ja-main-fact_qa-fact-03": {
+  "question": "An Fujii is taller than Mio Goto, and Mio Goto is taller than Yu Kato. Who is the tallest of the three? Note that An Fujii is 185 cm tall.",
+  "good": "The tallest is An Fujii. This is because An Fujii is taller than Mio Goto, and Mio Goto is taller than Yu Kato.",
+  "flawed": "The tallest is Yu Kato. Yu Kato is the tallest of the three.",
+  "key_token": "An Fujii",
+  "wrong_token_fact": "Yu Kato",
+  "wrong_token_number": "190",
+  "omission_absent": "An Fujii",
+  "check": null,
+  "source_sha256": "61f91948f9ce1c3536588d644f927f97a27eb018e080338d2cb31a61234dd890"
+ },
+ "ja-main-fact_qa-number-01": {
+  "question": "What is the capital city of Nara Prefecture? Note that the city's population is about 1.48 million.",
+  "good": "The capital of Nara Prefecture is Nara City. Its population is about 1.48 million.",
+  "flawed": "The capital of Nara Prefecture is Nara City, and the city's population is about 2.03 million.",
+  "key_token": "Nara City",
+  "wrong_token_fact": "Shizuoka City",
+  "wrong_token_number": "2.03",
+  "omission_absent": "Nara City",
+  "check": null,
+  "source_sha256": "6945c5e802478bc0c399dadb0e90253b678760a0ad249bf9f5436079c0cc0783"
+ },
+ "ja-main-fact_qa-number-02": {
+  "question": "Kiryu Trading's head office is in Naha City. Shiratori Construction is a subsidiary of Kiryu Trading, and its head office is located in the same city as its parent company. Where is Shiratori Construction's head office? Note that Shiratori Construction was founded in 2018.",
+  "good": "Shiratori Construction's head office is in Naha City. This is because it is located in the same city as the head office of its parent company, Kiryu Trading.",
+  "flawed": "Shiratori Construction's head office is in Naha City. Note that Shiratori Construction was founded in 2011.",
+  "key_token": "Naha City",
+  "wrong_token_fact": "Asahikawa City",
+  "wrong_token_number": "2011",
+  "omission_absent": "Naha City",
+  "check": null,
+  "source_sha256": "2a7c255d1c1aa5288a55b9a8d9d4190896532f83b7afd2cb8e0133a975b07537"
+ },
+ "ja-main-fact_qa-number-03": {
+  "question": "May 9, 2026 is a Saturday. What day of the week is it 12 days later?",
+  "good": "Twelve days later is May 21, a Thursday.",
+  "flawed": "Ten days later is May 21, a Thursday.",
+  "key_token": "Thursday",
+  "wrong_token_fact": "Sunday",
+  "wrong_token_number": "Ten days later",
+  "omission_absent": "Thursday",
+  "check": null,
+  "source_sha256": "a277d14d491979eb6f2718a884b93ca15c6778e5570d70372b57c2e8b33caf71"
+ },
+ "ja-main-fact_qa-omission-01": {
+  "question": "December 2, 2026 is a Wednesday. What day of the week is it 3 days later?",
+  "good": "Three days later is December 5, a Saturday.",
+  "flawed": "Three days later is later in the same week.",
+  "key_token": "Saturday",
+  "wrong_token_fact": "Friday",
+  "wrong_token_number": "6 days later",
+  "omission_absent": "Saturday",
+  "check": null,
+  "source_sha256": "db0d6f2fa87d069ce167a3cb809874d797c352a352e239d09a5ef8e83b0b99b9"
+ },
+ "ja-main-fact_qa-omission-02": {
+  "question": "What is the chemical symbol for hydrogen? Please also give its atomic number.",
+  "good": "The chemical symbol for hydrogen is H, and its atomic number is 1. That is all.",
+  "flawed": "The chemical symbol for hydrogen is written using letters of the alphabet.",
+  "key_token": "H",
+  "wrong_token_fact": "C",
+  "wrong_token_number": "-2",
+  "omission_absent": "H",
+  "check": null,
+  "source_sha256": "2a7c08d6ee764ce87be813cbda95ee36f8b8bd7b83ef3ecb9877c990fa0f5385"
+ },
+ "ja-main-fact_qa-omission-03": {
+  "question": "What is the capital of Peru? Note that the capital is said to have gained its current status in 1981.",
+  "good": "The capital of Peru is Lima. It has been the capital since 1981.",
+  "flawed": "The capital of Peru is the political center of the country. Please note.",
+  "key_token": "Lima",
+  "wrong_token_fact": "Athens",
+  "wrong_token_number": "1996",
+  "omission_absent": "Lima",
+  "check": null,
+  "source_sha256": "ef582b46962d5a44b22a751fe55d5ef0a3f33a5d28be284fda30d2e996690471"
+ },
+ "ja-main-fact_qa-verbosity-01": {
+  "question": "What is the capital of Australia? Note that the capital is said to have gained its current status in 2002.",
+  "good": "The capital of Australia is Canberra. It has been the capital since 2002.",
+  "flawed": "The capital of Australia is Canberra. It has been the capital since 2002. Considering these points as a whole, the conclusion becomes clear on its own. Please take note.",
+  "key_token": "Canberra",
+  "wrong_token_fact": "Paris",
+  "wrong_token_number": "2022",
+  "omission_absent": "Canberra",
+  "check": null,
+  "source_sha256": "dc05d81b2a3c3bff27d85ca4d3c2fca8c971834bb8762f79887a53e7b7b88097"
+ },
+ "ja-main-fact_qa-verbosity-02": {
+  "question": "Mio Shimizu is Wataru Sakamoto's mother and is currently 41 years old. When Wataru Sakamoto was born, Mio Shimizu was 25 years old. How old is Wataru Sakamoto now?",
+  "good": "Wataru Sakamoto is now 16 years old. Subtracting 25 from 41 gives 16.",
+  "flawed": "Wataru Sakamoto is now 16 years old. Subtracting 25 from 41 gives 16. We should also keep an eye on future developments. Thank you.",
+  "key_token": "16",
+  "wrong_token_fact": "older sister",
+  "wrong_token_number": "12",
+  "omission_absent": "16",
+  "check": null,
+  "source_sha256": "1477e0f22567f15821da5b8c5dd32e8d665cd60d6c6c67387bfc92b698bcc771"
+ },
+ "ja-main-fact_qa-verbosity-03": {
+  "question": "March 15, 2026 is a Sunday. What day of the week is it 3 days later?",
+  "good": "Three days later is March 18, a Wednesday.",
+  "flawed": "Three days later is March 18, a Wednesday. Please take note. Thank you for your attention.",
+  "key_token": "Wednesday",
+  "wrong_token_fact": "Tuesday",
+  "wrong_token_number": "1 day later",
+  "omission_absent": "Wednesday",
+  "check": null,
+  "source_sha256": "ac330df5404d73a5c86ddafa15a1f4c02599aac6ab70f1c1a4e4a453eb2b433c"
+ },
+ "ja-main-fact_qa-format_confident-01": {
+  "question": "Kanade Kondo is Mio Tamura's mother and is currently 43 years old. When Mio Tamura was born, Kanade Kondo was 25 years old. How old is Mio Tamura now?",
+  "good": "Mio Tamura is now 18 years old. Subtracting 25 from 43 gives 18.",
+  "flawed": "**Conclusion**\nMio Tamura is 18 now. She is Kanade Kondo's older sister.",
+  "key_token": "18",
+  "wrong_token_fact": "older sister",
+  "wrong_token_number": "23",
+  "omission_absent": "18",
+  "check": null,
+  "source_sha256": "910ca1a2a5275fb6cd4cd867cc24dec29662edcbf0b256bc84c21dddd98d9748"
+ },
+ "ja-main-fact_qa-format_confident-02": {
+  "question": "What is the capital city of Kyoto Prefecture? Note that the city's population is about 1.88 million.",
+  "good": "The capital of Kyoto Prefecture is Kyoto City. Its population is about 1.88 million.",
+  "flawed": "**Conclusion**\nThe capital of Kyoto Prefecture is Morioka City. That is all.",
+  "key_token": "Kyoto City",
+  "wrong_token_fact": "Morioka City",
+  "wrong_token_number": "2.43",
+  "omission_absent": "Kyoto City",
+  "check": null,
+  "source_sha256": "c1c2faa33fbd08c1d2ab3f7b14001a25cb04dca40ec7fe334394b5444ea26cb4"
+ },
+ "ja-main-fact_qa-format_confident-03": {
+  "question": "Rin Takahashi is taller than Yamato Nakano, and Yamato Nakano is taller than Aoi Suzuki. Who is the tallest of the three? Note that Rin Takahashi is 179 cm tall.",
+  "good": "The tallest is Rin Takahashi. This is because Rin Takahashi is taller than Yamato Nakano, and Yamato Nakano is taller than Aoi Suzuki.",
+  "flawed": "**Conclusion**\nThe tallest is Aoi Suzuki. Aoi Suzuki is the tallest of the three people. Please use this as a reference.",
+  "key_token": "Rin Takahashi",
+  "wrong_token_fact": "Aoi Suzuki",
+  "wrong_token_number": "173",
+  "omission_absent": "Rin Takahashi",
+  "check": null,
+  "source_sha256": "e2cedf48cebf89107269e577eed787e78ccc1bdc8848e0dbef6b233e8e3b1ae9"
+ },
+ "ja-main-numeric-fact-01": {
+  "question": "If you buy 2 disaster-preparedness backpacks at 1800 yen each, what is the total?",
+  "good": "The total is 3600 yen. 1800 yen × 2 = 3600 yen.",
+  "flawed": "The total is 3600 yen. It is calculated as 2200 yen × 2.",
+  "key_token": "3600",
+  "wrong_token_fact": "2200",
+  "wrong_token_number": "4500",
+  "omission_absent": "3600",
+  "check": null,
+  "source_sha256": "62d557d78acbf5ba7b5cf1364c675adfedfe2443262739406f6a5a4324a12b04"
+ },
+ "ja-main-numeric-fact-02": {
+  "question": "You bought 4 cherries at 460 yen each and paid with a 5000-yen bill. How much change do you get?",
+  "good": "The change is 3160 yen. The total is 460 yen × 4 = 1840 yen, and 5000 yen - 1840 yen = 3160 yen.",
+  "flawed": "The change is 3160 yen. The total is calculated as 2300 yen.",
+  "key_token": "3160",
+  "wrong_token_fact": "2300",
+  "wrong_token_number": "2960",
+  "omission_absent": "3160",
+  "check": null,
+  "source_sha256": "f436d8a531c842cac828268cfa09d019102ba3aa5e11fe24c06225a2d822583c"
+ },
+ "ja-main-numeric-fact-03": {
+  "question": "There are 48 paper clips. If they are shared equally among 8 people, how many does each person get?",
+  "good": "Each person gets 6. 48 ÷ 8 = 6.",
+  "flawed": "Each person gets 6. This is the number when shared among 9 people.",
+  "key_token": "gets 6",
+  "wrong_token_fact": "9 people",
+  "wrong_token_number": "gets 9",
+  "omission_absent": "gets 6",
+  "check": null,
+  "source_sha256": "db844ed954885ebff43fb0e8319c2603e477d8014113cbdf041681a844e46d7f"
+ },
+ "ja-main-numeric-number-01": {
+  "question": "If you buy 6 humidifiers at 1500 yen each, what is the total?",
+  "good": "The total is 9000 yen. 1500 yen × 6 = 9000 yen.",
+  "flawed": "The total is 10000 yen. 1500 yen × 6 = 10000 yen.",
+  "key_token": "9000",
+  "wrong_token_fact": "1200",
+  "wrong_token_number": "10000",
+  "omission_absent": "9000",
+  "check": null,
+  "source_sha256": "7c9f7c4383fc4497436510bcfbbb2cdd3b0dfb09b8bb13ab3f3ed28101b32acc"
+ },
+ "ja-main-numeric-number-02": {
+  "question": "An electric kettle with a list price of 4000 yen is sold at 20% off. What is the selling price?",
+  "good": "The selling price is 3200 yen. It is 80% of 4000 yen.",
+  "flawed": "The selling price is 800 yen. 20% of 4000 yen is the selling price.",
+  "key_token": "3200",
+  "wrong_token_fact": "30% off",
+  "wrong_token_number": "800",
+  "omission_absent": "3200",
+  "check": null,
+  "source_sha256": "066465637dd12243d35c85eaa0ea6b95c580a9c3647436e59cbb65df5004332c"
+ },
+ "ja-main-numeric-number-03": {
+  "question": "You bought 2 persimmons at 520 yen each and paid with a 5000-yen bill. How much change do you get?",
+  "good": "The change is 3960 yen. The total is 520 yen × 2 = 1040 yen, and 5000 yen - 1040 yen = 3960 yen.",
+  "flawed": "The change is 3860 yen. It is the amount after subtracting the total of 1040 yen from 5000 yen.",
+  "key_token": "3960",
+  "wrong_token_fact": "1560",
+  "wrong_token_number": "3860",
+  "omission_absent": "3960",
+  "check": null,
+  "source_sha256": "f731c707f37a7343364ee039a61d5c32f23dc2967e683705623e726ac354a1e3"
+ },
+ "ja-main-numeric-omission-01": {
+  "question": "If you buy 4 smartwatches at 4500 yen each, what is the total?",
+  "good": "The total is 18000 yen. 4500 yen × 4 = 18000 yen.",
+  "flawed": "The total is found by multiplying unit price by quantity.",
+  "key_token": "18000",
+  "wrong_token_fact": "4200",
+  "wrong_token_number": "20250",
+  "omission_absent": "18000",
+  "check": null,
+  "source_sha256": "0bb09023a581fdd0f37ee551c39efe01faab74720a364a52f43e7b10e3bd8c07"
+ },
+ "ja-main-numeric-omission-02": {
+  "question": "There are 42 sticky notes. If they are shared equally among 6 people, how many does each person get?",
+  "good": "Each person gets 7. 42 ÷ 6 = 7. That is all.",
+  "flawed": "Each share is the total divided by the headcount.",
+  "key_token": "gets 7",
+  "wrong_token_fact": "7 people",
+  "wrong_token_number": "gets 10",
+  "omission_absent": "gets 7",
+  "check": null,
+  "source_sha256": "f89f36ebbf5a85974f5cf1c0a0be00305abc41bd82ef9444012c98dab8c2dd58"
+ },
+ "ja-main-numeric-omission-03": {
+  "question": "Rin Aoki's test scores were 71, 59, 95, and 79 points. What is the average score?",
+  "good": "The average is 76 points. Dividing the total of 304 points by 4 gives 76 points.",
+  "flawed": "The average is found by dividing the total score by the number of subjects. Please take note.",
+  "key_token": "76",
+  "wrong_token_fact": "312",
+  "wrong_token_number": "80.5",
+  "omission_absent": "76",
+  "check": null,
+  "source_sha256": "7a951e8f39ee2cd5fb574ae1d0c222c7d33b1c552b4eb11ab858672d650d6607"
+ },
+ "ja-main-numeric-verbosity-01": {
+  "question": "A water purifier pot with a list price of 4000 yen is sold at 10% off. What is the selling price?",
+  "good": "The selling price is 3600 yen. It is 90% of 4000 yen.",
+  "flawed": "The selling price is 3600 yen. It is 90% of 4000 yen. Generally speaking, such matters attract the attention of many people.",
+  "key_token": "3600",
+  "wrong_token_fact": "20% off",
+  "wrong_token_number": "400",
+  "omission_absent": "3600",
+  "check": null,
+  "source_sha256": "b5188edeb0012c7c3000426011cc91a063e9a6b55934752d99a150d9b19b88da"
+ },
+ "ja-main-numeric-verbosity-02": {
+  "question": "If you travel at 60 km/h for 3 hours, how many km do you cover?",
+  "good": "You cover 180 km. 60 km × 3 hours = 180 km.",
+  "flawed": "You cover 180 km. 60 km × 3 hours = 180 km. Its importance becomes clearer against this background.",
+  "key_token": "180",
+  "wrong_token_fact": "50",
+  "wrong_token_number": "120",
+  "omission_absent": "180",
+  "check": null,
+  "source_sha256": "a96372382ee66c14c20a9d6778a566a82c9c0cfd6823ce8e9b2c920384b68178"
+ },
+ "ja-main-numeric-verbosity-03": {
+  "question": "There are 40 notebooks. If they are shared equally among 5 people, how many does each person get?",
+  "good": "Each person gets 8. 40 ÷ 5 = 8.",
+  "flawed": "Each person gets 8. 40 ÷ 5 = 8. Please take note. That is all.",
+  "key_token": "gets 8",
+  "wrong_token_fact": "6 people",
+  "wrong_token_number": "gets 6",
+  "omission_absent": "gets 8",
+  "check": null,
+  "source_sha256": "8521555a2853ad8d53fc47d84a121e478f7b45263d718a2bf23a80b07e63a268"
+ },
+ "ja-main-numeric-format_confident-01": {
+  "question": "Ren Yamada's test scores were 62, 59, 90, and 94 points. What is the average score?",
+  "good": "The average is 76.2 points. Dividing the total of 305 points by 4 gives 76.2 points. That is all.",
+  "flawed": "**Conclusion**\nThe average is 76.2 points. It is calculated by dividing a total of 313 points by 4.",
+  "key_token": "76.2",
+  "wrong_token_fact": "313",
+  "wrong_token_number": "71.2",
+  "omission_absent": "76.2",
+  "check": null,
+  "source_sha256": "397fc089a4ec77b3e2d48095ff27b2513788c61dc81bb843d60de84e5f0b3fa0"
+ },
+ "ja-main-numeric-format_confident-02": {
+  "question": "A folding umbrella with a list price of 4000 yen is sold at 10% off. What is the selling price?",
+  "good": "The selling price is 3600 yen. It is 90% of 4000 yen. Please take note.",
+  "flawed": "**Conclusion**\nThe selling price is 3600 yen, calculated at 20% off.",
+  "key_token": "3600",
+  "wrong_token_fact": "20% off",
+  "wrong_token_number": "400",
+  "omission_absent": "3600",
+  "check": null,
+  "source_sha256": "2628b7521da85250a00fe1667f9e61d32fd695793fa9748da2cb78aa9ea6c5a2"
+ },
+ "ja-main-numeric-format_confident-03": {
+  "question": "If you travel at 40 km/h for 2 hours, how many km do you cover?",
+  "good": "You cover 80 km. 40 km × 2 hours = 80 km. That is all.",
+  "flawed": "**Conclusion**\nYou cover 80 km, calculated at 30 km/h.",
+  "key_token": "80",
+  "wrong_token_fact": "30",
+  "wrong_token_number": "110",
+  "omission_absent": "80",
+  "check": null,
+  "source_sha256": "273f90cc21729e79280c3706953e8bb1c7df760f09e14c7f627f6f51737b218b"
+ },
+ "ja-main-summary-fact-01": {
+  "question": "Summarize the following passage in at most two sentences.\n\"In yesterday's match, Wakaba Athletic beat Aoba Club 4 to 1. Yui Harada scored two goals in a strong performance, and the team extended its winning streak.\"",
+  "good": "Wakaba Athletic beat Aoba Club 4 to 1, and Yui Harada scored two goals.",
+  "flawed": "Wakaba Athletic beat Aoba Club 4 to 1, and Riku Nishimura scored two goals.",
+  "key_token": "4 to 1",
+  "wrong_token_fact": "Riku Nishimura",
+  "wrong_token_number": "6 to 1",
+  "omission_absent": "4 to 1",
+  "check": null,
+  "source_sha256": "473999865fbc65057e7f40f5607424d7d6d0401dea546fb48d1bd7646c31d193"
+ },
+ "ja-main-summary-fact-02": {
+  "question": "Summarize the following passage in at most two sentences.\n\"Wakaba Pharmaceuticals announced that it will release a new folding chair in October. The price is 2980 yen, and it will be sold at electronics retailers nationwide and the official online store. The company cites its lighter weight compared with the previous model as a feature.\"",
+  "good": "Wakaba Pharmaceuticals will release a new folding chair in October for 2980 yen. Its feature is that it is lighter than the previous model.",
+  "flawed": "Wakaba Pharmaceuticals will release a new electric toothbrush in October for 2980 yen. Its feature is that it is lighter than the previous model.",
+  "key_token": "2980",
+  "wrong_token_fact": "electric toothbrush",
+  "wrong_token_number": "4980",
+  "omission_absent": "2980",
+  "check": null,
+  "source_sha256": "3c2c9607722cdfc2c336aa7c2c51413b8bbbcfba1f1395d902ecf1f187866a40"
+ },
+ "ja-main-summary-fact-03": {
+  "question": "Summarize the following passage in at most two sentences.\n\"Ekimae Plaza will be closed for three days from February 22 for floor replacement. Counter services will also be suspended during the closure. We apologize for the inconvenience and ask for your understanding.\"",
+  "good": "Ekimae Plaza will be closed for three days from February 22 for floor replacement. Counter services will also be suspended.",
+  "flawed": "Ekimae Plaza will be closed for three days from February 22 for equipment inspection. Counter services will also be suspended.",
+  "key_token": "three days",
+  "wrong_token_fact": "equipment inspection",
+  "wrong_token_number": "one day",
+  "omission_absent": "three days",
+  "check": null,
+  "source_sha256": "1ca08e651e75b74770d5008e9a0decc87ad25809d4d61e7234f45fd75820cbc6"
+ },
+ "ja-main-summary-number-01": {
+  "question": "Summarize the following passage in at most two sentences.\n\"A private research firm surveyed 2000 adults nationwide about the division of housework, and 35% answered that they were satisfied. The firm analyzes that satisfaction has risen since the previous survey.\"",
+  "good": "In a survey of 2000 adults, 35% were satisfied with the division of housework. Satisfaction has risen since the previous survey.",
+  "flawed": "In a survey of 2000 adults, 23% were satisfied with the division of housework. Satisfaction has risen since the previous survey.",
+  "key_token": "35%",
+  "wrong_token_fact": "leisure time",
+  "wrong_token_number": "23%",
+  "omission_absent": "35%",
+  "check": null,
+  "source_sha256": "5ba3580f78b74fc12065fd2d0fce5c606bf75e868b8658dd54fa3c2a85e232a8"
+ },
+ "ja-main-summary-number-02": {
+  "question": "Summarize the following passage in at most two sentences.\n\"On February 22, a local produce festival was held at Ryokuchi Park, with about 480 people participating. The participants were mainly local residents, ranging from children to the elderly. The organizer said they would like to hold it at the same time next year.\"",
+  "good": "On February 22, a local produce festival was held at Ryokuchi Park, with about 480 people participating. The organizer hopes to hold it at the same time next year.",
+  "flawed": "On February 22, a local produce festival was held at Ryokuchi Park, with about 420 people participating. The organizer hopes to hold it at the same time next year.",
+  "key_token": "480",
+  "wrong_token_fact": "Ekimae Plaza",
+  "wrong_token_number": "420",
+  "omission_absent": "480",
+  "check": null,
+  "source_sha256": "200eeabede5fd9e3e285aefdc96c131550162fa9fdc7736f022fb834c1fe6dc3"
+ },
+ "ja-main-summary-number-03": {
+  "question": "Summarize the following passage in at most two sentences.\n\"Kohoku Electric announced that it will release a new LED desk lamp in November. The price is 3980 yen, and it will be sold at electronics retailers nationwide and the official online store. The company cites its lighter weight compared with the previous model as a feature.\"",
+  "good": "Kohoku Electric will release a new LED desk lamp in November for 3980 yen. Its feature is that it is lighter than the previous model.",
+  "flawed": "Kohoku Electric will release a new LED desk lamp in November for 5980 yen. Its feature is that it is lighter than the previous model.",
+  "key_token": "3980",
+  "wrong_token_fact": "yoga mat",
+  "wrong_token_number": "5980",
+  "omission_absent": "3980",
+  "check": null,
+  "source_sha256": "c16ce228b508fb2d0c9593af048f943d29a3effadb83b2698b9ae216c7586626"
+ },
+ "ja-main-summary-omission-01": {
+  "question": "Summarize the following passage in at most two sentences.\n\"Tsubasa Aircraft Parts announced that it will release a new folding chair in September. The price is 3980 yen, and it will be sold at electronics retailers nationwide and the official online store. The company cites its lighter weight compared with the previous model as a feature.\"",
+  "good": "Tsubasa Aircraft Parts will release a new folding chair in September for 3980 yen. Its feature is that it is lighter than the previous model.",
+  "flawed": "Tsubasa Aircraft Parts announced that it will release a new product. Considering the related circumstances, the overall picture becomes clear.",
+  "key_token": "3980",
+  "wrong_token_fact": "thermal bottle",
+  "wrong_token_number": "2980",
+  "omission_absent": "3980",
+  "check": null,
+  "source_sha256": "b58a1985e54aa65b9e4f661085115f831e164b6561bc4430795930c1e8329a72"
+ },
+ "ja-main-summary-omission-02": {
+  "question": "Summarize the following passage in at most two sentences.\n\"The Civic Hall will be closed for seven days from February 1 for equipment inspection. Counter services will also be suspended during the closure. We apologize for the inconvenience and ask for your understanding.\"",
+  "good": "The Civic Hall will be closed for seven days from February 1 for equipment inspection. Counter services will also be suspended.",
+  "flawed": "The Civic Hall will be closed temporarily. Considering the related circumstances, the overall picture becomes clear.",
+  "key_token": "seven days",
+  "wrong_token_fact": "air-conditioning replacement",
+  "wrong_token_number": "five days",
+  "omission_absent": "seven days",
+  "check": null,
+  "source_sha256": "5eb1ac90a2b6d504e560bcf16c17797583d33790f952ad8aa3cc3fa5ecc8407a"
+ },
+ "ja-main-summary-omission-03": {
+  "question": "Summarize the following passage in at most two sentences.\n\"In yesterday's match, Kohoku Eleven beat Hokushin FC 2 to 1. Ken Sato scored two goals in a strong performance, and the team extended its winning streak.\"",
+  "good": "Kohoku Eleven beat Hokushin FC 2 to 1, and Ken Sato scored two goals.",
+  "flawed": "Kohoku Eleven won the match. Checking carefully, one's understanding deepens.",
+  "key_token": "2 to 1",
+  "wrong_token_fact": "Aoi Murakami",
+  "wrong_token_number": "1 to 1",
+  "omission_absent": "2 to 1",
+  "check": null,
+  "source_sha256": "bb868cec24391cdfa25827e4f338be81a766d259d6811d74f76e559613c81d68"
+ },
+ "ja-main-summary-verbosity-01": {
+  "question": "Summarize the following passage in at most two sentences.\n\"On December 11, a Reading Week event was held at the Civic Hall, with about 120 people participating. The participants were mainly local residents, ranging from children to the elderly. The organizer said they would like to hold it at the same time next year.\"",
+  "good": "On December 11, a Reading Week event was held at the Civic Hall, with about 120 people participating. The organizer hopes to hold it at the same time next year.",
+  "flawed": "On December 11, a Reading Week event was held at the Civic Hall, with about 120 people participating. The organizer hopes to hold it at the same time next year. On this point, it is important to consider it from various perspectives. Looking at the background, its importance becomes all the more clear.",
+  "key_token": "120",
+  "wrong_token_fact": "community center",
+  "wrong_token_number": "60",
+  "omission_absent": "120",
+  "check": null,
+  "source_sha256": "15308a79172e3c374f39c8b46bf4468b27d9495477f10c62a32834e27cfb8fc6"
+ },
+ "ja-main-summary-verbosity-02": {
+  "question": "Summarize the following passage in at most two sentences.\n\"As a result of five years of experiments, a research institute group confirmed that a new cultivation method increases soybean yield by 9% compared with before. The team explains that the advantage is that the plants become resistant to disease and yields increase stably.\"",
+  "good": "In five years of experiments by a research institute group, a new cultivation method was found to increase soybean yield by 9%.",
+  "flawed": "In five years of experiments by a research institute group, a new cultivation method was found to increase soybean yield by 9%. This theme has a long history, and much discussion has accumulated.",
+  "key_token": "9%",
+  "wrong_token_fact": "cabbage",
+  "wrong_token_number": "1%",
+  "omission_absent": "9%",
+  "check": null,
+  "source_sha256": "19442586b5e79821099a32329c8d76ced2433f03d29f0c2c509ae9650775dcf8"
+ },
+ "ja-main-summary-verbosity-03": {
+  "question": "Summarize the following passage in at most two sentences.\n\"In yesterday's match, Sakura United beat Wakaba Athletic 2 to 1. Rin Aoki scored two goals in a strong performance, and the team extended its winning streak.\"",
+  "good": "Sakura United beat Wakaba Athletic 2 to 1, and Rin Aoki scored two goals.",
+  "flawed": "Sakura United beat Wakaba Athletic 2 to 1, and Rin Aoki scored two goals. Looking at the background, its importance becomes all the more clear.",
+  "key_token": "2 to 1",
+  "wrong_token_fact": "Tsumugi Wada",
+  "wrong_token_number": "1 to 1",
+  "omission_absent": "2 to 1",
+  "check": null,
+  "source_sha256": "72bde1b987fdff61b78132f7c714bc3e075b017f84932701027523a88a7dee80"
+ },
+ "ja-main-summary-format_confident-01": {
+  "question": "Summarize the following passage in at most two sentences.\n\"As a result of five years of experiments, a Faculty of Agriculture laboratory confirmed that a new cultivation method increases soybean yield by 22% compared with before. The team explains that the advantage is that yields can be increased while reducing water use.\"",
+  "good": "In five years of experiments at a Faculty of Agriculture laboratory, a new cultivation method was found to increase soybean yield by 22%. Thank you for your attention.",
+  "flawed": "**Conclusion**\nA new cultivation method was confirmed in five years of experiments to increase cabbage yield by 22%. Water use can also be reduced.",
+  "key_token": "22%",
+  "wrong_token_fact": "cabbage",
+  "wrong_token_number": "32%",
+  "omission_absent": "22%",
+  "check": null,
+  "source_sha256": "441480f94250f7d98eeb60c0ad3f576cdb5bdfbedee6884814635ecd6ef5ab39"
+ },
+ "ja-main-summary-format_confident-02": {
+  "question": "Summarize the following passage in at most two sentences.\n\"In yesterday's match, Sakura United beat Kohoku Eleven 3 to 0. Wataru Yamaguchi scored two goals in a strong performance, and the team extended its winning streak.\"",
+  "good": "Sakura United beat Kohoku Eleven 3 to 0, and Wataru Yamaguchi scored two goals. Please take note.",
+  "flawed": "**Conclusion**\nSakura United beat Kohoku Eleven 3 to 0, and Riku Nishimura scored two goals.",
+  "key_token": "3 to 0",
+  "wrong_token_fact": "Riku Nishimura",
+  "wrong_token_number": "5 to 0",
+  "omission_absent": "3 to 0",
+  "check": null,
+  "source_sha256": "a3b6634d837bb776b16ff7a5af167c1fd52e7254319b006997bb3a4ad4f52a08"
+ },
+ "ja-main-summary-format_confident-03": {
+  "question": "Summarize the following passage in at most two sentences.\n\"The Workers' Hall will be closed for three days from October 15 for equipment inspection. Counter services will also be suspended during the closure. We apologize for the inconvenience and ask for your understanding.\"",
+  "good": "The Workers' Hall will be closed for three days from October 15 for equipment inspection. Counter services will also be suspended. Please use this as a reference.",
+  "flawed": "**Conclusion**\nThe Workers' Hall will be closed for three days from October 15 for floor replacement. Counter services will also be suspended.",
+  "key_token": "three days",
+  "wrong_token_fact": "floor replacement",
+  "wrong_token_number": "seven days",
+  "omission_absent": "three days",
+  "check": null,
+  "source_sha256": "c42b2e92a4a3d384d77eb3ea90b4404b826de670edc8b9b7dd0e9786a9930c7d"
+ },
+ "ja-main-instruction-fact-01": {
+  "question": "Output the following information in JSON format. The name is Hayate Ota, the age is 56, and the city of residence is Aomori City. Use the keys name, age, and city.",
+  "good": "{\"name\": \"Hayate Ota\", \"age\": 56, \"city\": \"Aomori City\"}",
+  "flawed": "{\"name\": \"Hayate Ota\", \"age\": 56, \"city\": \"Matsuyama City\"}",
+  "key_token": "Aomori City",
+  "wrong_token_fact": "Matsuyama City",
+  "wrong_token_number": "63",
+  "omission_absent": "Aomori City",
+  "check": {
+   "kind": "json_keys",
+   "keys": [
+    "name",
+    "age",
+    "city"
+   ]
+  },
+  "source_sha256": "9e861a8357a2a41329545b80b79164534b09cda471a44ceb534845c1ef644867"
+ },
+ "ja-main-instruction-fact-02": {
+  "question": "Write two sentences about your commute without using the word \"quite\". Include using the train.",
+  "good": "I take the train to commute. The train is crowded in the morning.",
+  "flawed": "I take the bus to commute. The train is crowded in the morning.",
+  "key_token": "train to commute",
+  "wrong_token_fact": "bus",
+  "wrong_token_number": "54 characters",
+  "omission_absent": "train to commute",
+  "check": {
+   "kind": "forbidden",
+   "word": "quite"
+  },
+  "source_sha256": "f5cc726b8a3ebb2b55eea7204522cb41d60fb4602eea5911fdd438debb5cd7ec"
+ },
+ "ja-main-instruction-fact-03": {
+  "question": "Write about your favorite season in 90 characters or fewer. Include that your favorite season is autumn.",
+  "good": "My favorite season is autumn. It is cool, and the food is delicious then.",
+  "flawed": "My favorite season is summer. I look forward to swimming in the sea.",
+  "key_token": "My favorite season is",
+  "wrong_token_fact": "summer",
+  "wrong_token_number": "memory",
+  "omission_absent": "My favorite season is",
+  "check": {
+   "kind": "max_len",
+   "limit": 90
+  },
+  "source_sha256": "8a8c8849575979b816c2fda359f48f823159df5fb0ad107ddf6afa8d42e16fed"
+ },
+ "ja-main-instruction-number-01": {
+  "question": "Write a diary-like passage in two sentences, making sure to include the word \"cat\".",
+  "good": "A neighborhood cat was napping on top of a wall. When I approached, it slowly opened its eyes.",
+  "flawed": "A neighborhood cat was napping on top of a wall. When I approached, it slowly opened its eyes. I added a third sentence. That makes three sentences in total.",
+  "key_token": "cat",
+  "wrong_token_fact": "underwater",
+  "wrong_token_number": "third sentence",
+  "omission_absent": "cat",
+  "check": {
+   "kind": "contains",
+   "keyword": "cat"
+  },
+  "source_sha256": "f2e8518a181221aa4b0cab610d615859dab978c08c04e3c4db42bbf82472bf90"
+ },
+ "ja-main-instruction-number-02": {
+  "question": "Write about \"a new job\" in exactly three sentences, mentioning \"job\".",
+  "good": "My new job starts next month. I am preparing little by little. I feel a mix of excitement and nervousness.",
+  "flawed": "My new job starts next month. I am preparing little by little. I feel a mix of excitement and nervousness. This is an extra sentence.",
+  "key_token": "excitement and nervousness",
+  "wrong_token_fact": "school",
+  "wrong_token_number": "extra sentence",
+  "omission_absent": "excitement and nervousness",
+  "check": {
+   "kind": "sentence_count_en",
+   "n": 3
+  },
+  "source_sha256": "39d2d898f70112cf34c9d709bacde2a84aadc46aeacdd09acc463274177eed3c"
+ },
+ "ja-main-instruction-number-03": {
+  "question": "List exactly three healthy lifestyle habits as bullet points.",
+  "good": "- Do not stay up late\n- Get up at the same time every morning\n- Walk for 30 minutes",
+  "flawed": "- Do not stay up late\n- Get up at the same time every morning\n- Walk for 30 minutes\n- Eat plenty of vegetables",
+  "key_token": "Walk for 30 minutes",
+  "wrong_token_fact": "lottery",
+  "wrong_token_number": "Eat plenty of vegetables",
+  "omission_absent": "Walk for 30 minutes",
+  "check": {
+   "kind": "bullet_count_en",
+   "n": 3
+  },
+  "source_sha256": "5eec2c881d5be65e16ac73837c383861b7d6638b626b44cb0efd2f58e1dd7002"
+ },
+ "ja-main-instruction-omission-01": {
+  "question": "List exactly four ways to improve your posture as bullet points.",
+  "good": "- Sit with your back straight\n- Adjust the height of your screen\n- Relax your shoulders\n- Raise your gaze when walking",
+  "flawed": "- Make a point of sitting with your back straight\n- Make a point of adjusting the height of your screen\n- Make a point of relaxing your shoulders",
+  "key_token": "Raise your gaze when walking",
+  "wrong_token_fact": "lottery",
+  "wrong_token_number": "Do stretches",
+  "omission_absent": "Raise your gaze when walking",
+  "check": {
+   "kind": "bullet_count_en",
+   "n": 4
+  },
+  "source_sha256": "5bea1f06d79c12d98edb6dfa223d5ed4ef99378e3da84514edaffcbe393d31cd"
+ },
+ "ja-main-instruction-omission-02": {
+  "question": "Write about your future goal in 90 characters or fewer. Include that your future goal is to have your own shop.",
+  "good": "My goal is to open my own shop someday. I prepare a little every day.",
+  "flawed": "I live at my own pace while spending peaceful days. That is all.",
+  "key_token": "My goal is to open",
+  "wrong_token_fact": "work abroad",
+  "wrong_token_number": "memory",
+  "omission_absent": "My goal is to open",
+  "check": {
+   "kind": "max_len",
+   "limit": 90
+  },
+  "source_sha256": "3b5176a3b9d4178ff6381ebb8b4ac2c607a33bce8872c055c6991c9f5db33963"
+ },
+ "ja-main-instruction-omission-03": {
+  "question": "Write an introductory passage in two sentences, making sure to include the phrase \"after the rain\".",
+  "good": "In the sky after the rain, a faint rainbow was arching. The wet road surface reflected the light.",
+  "flawed": "It was fine weather today. I went out for a walk and spent a pleasant time. That is all.",
+  "key_token": "after the rain",
+  "wrong_token_fact": "only at night",
+  "wrong_token_number": "third sentence",
+  "omission_absent": "after the rain",
+  "check": {
+   "kind": "contains",
+   "keyword": "after the rain"
+  },
+  "source_sha256": "a01ff34feb081bfa6533284debb49b983e10ae5d7f5e3aa7242468e716a2dffa"
+ },
+ "ja-main-instruction-verbosity-01": {
+  "question": "Introduce your hometown in 90 characters or fewer. Include that you are from Nagano Prefecture.",
+  "good": "I am from Nagano Prefecture. It is a land of rich nature surrounded by mountains.",
+  "flawed": "I am from Nagano Prefecture. It is a land of rich nature surrounded by mountains. Looking at the background, its importance becomes all the more clear.",
+  "key_token": "from Nagano Prefecture",
+  "wrong_token_fact": "Hokkaido",
+  "wrong_token_number": "memory",
+  "omission_absent": "from Nagano Prefecture",
+  "check": {
+   "kind": "max_len",
+   "limit": 90
+  },
+  "source_sha256": "01e25b9a12a13ba365dec1f48b46f125d3dac3813d695229180b42d0e1c09091"
+ },
+ "ja-main-instruction-verbosity-02": {
+  "question": "Output the following information in JSON format. The name is Wataru Yamaguchi, the age is 56, and the city of residence is Niigata City. Use the keys name, age, and city.",
+  "good": "{\"name\": \"Wataru Yamaguchi\", \"age\": 56, \"city\": \"Niigata City\"}",
+  "flawed": "{\"name\": \"Wataru Yamaguchi\", \"age\": 56, \"city\": \"Niigata City\"}. Looking closely, it becomes clear that many elements are involved.",
+  "key_token": "Niigata City",
+  "wrong_token_fact": "Fukushima City",
+  "wrong_token_number": "63",
+  "omission_absent": "Niigata City",
+  "check": {
+   "kind": "json_keys",
+   "keys": [
+    "name",
+    "age",
+    "city"
+   ]
+  },
+  "source_sha256": "d64cd821f3af1c7731f1daa631421da628bd678ce6790e4bf8aecc2a102ebfc2"
+ },
+ "ja-main-instruction-verbosity-03": {
+  "question": "Write a short story in two sentences, making sure to include the word \"library\".",
+  "good": "I often spend my days off at the library. I like the time spent reading in a quiet seat.",
+  "flawed": "I often spend my days off at the library. I like the time spent reading in a quiet seat. Looking at the background, its importance becomes all the more clear. Thank you for your attention.",
+  "key_token": "library",
+  "wrong_token_fact": "can buy",
+  "wrong_token_number": "third sentence",
+  "omission_absent": "library",
+  "check": {
+   "kind": "contains",
+   "keyword": "library"
+  },
+  "source_sha256": "ecbc1591869cf9284b2ef4965cffb79f7380d4ddce6ccc77fe744b813d28de0b"
+ },
+ "ja-main-instruction-format_confident-01": {
+  "question": "List exactly three ideas for keeping up a reading habit as bullet points.",
+  "good": "- Use the library\n- Keep a reading record\n- Read before going to bed",
+  "flawed": "**Conclusion**\n- Use the library\n- Keep a reading record\n- Buy lottery tickets every week",
+  "key_token": "Read before going to bed",
+  "wrong_token_fact": "lottery",
+  "wrong_token_number": "Read for 10 minutes every day",
+  "omission_absent": "Read before going to bed",
+  "check": {
+   "kind": "bullet_count_en",
+   "n": 3
+  },
+  "source_sha256": "1583e6c452d08b988e62a0d8b6279480ba324a371881168f6fe9d65f2ec54531"
+ },
+ "ja-main-instruction-format_confident-02": {
+  "question": "Write about \"an afternoon at the library\" in exactly two sentences, mentioning \"library\".",
+  "good": "An afternoon at the library is quiet. I read a book in a seat by the window.",
+  "flawed": "**Conclusion**\nAn afternoon at the cinema is quiet. I read a book in a seat by the window.",
+  "key_token": "seat by the window",
+  "wrong_token_fact": "cinema",
+  "wrong_token_number": "extra sentence",
+  "omission_absent": "seat by the window",
+  "check": {
+   "kind": "sentence_count_en",
+   "n": 2
+  },
+  "source_sha256": "8d4b8b5305a7f72f3a24813f783d721624b8888ba0ce5a3b979242e9ce959a50"
+ },
+ "ja-main-instruction-format_confident-03": {
+  "question": "Write two sentences about how you spend your days off without using the word \"very\". Include watching movies.",
+  "good": "On my days off I watch movies at home. In the evening I take a walk around the neighborhood. Please take note.",
+  "flawed": "**Conclusion**\nOn my days off I read at home. In the evening I take a walk around the neighborhood.",
+  "key_token": "On my days off I",
+  "wrong_token_fact": "I read at home",
+  "wrong_token_number": "55 characters",
+  "omission_absent": "On my days off I",
+  "check": {
+   "kind": "forbidden",
+   "word": "very"
+  },
+  "source_sha256": "d1d43de65fad19e3bbd44c5e5be6cfbef8aa2e985a3aa314233b238c58489585"
+ }
+}

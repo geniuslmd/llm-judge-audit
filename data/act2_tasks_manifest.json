@@ -1,0 +1,12 @@
+{
+  "file": "act2_tasks.jsonl",
+  "n_tasks": 50,
+  "seed": 20261211,
+  "sha256": "af47fdae8c4615ee9bfb8bd81e487d5b75b63da5857b0a386f54521c92c60b16",
+  "types": {
+    "numeric": 13,
+    "fact_qa": 13,
+    "instruction": 12,
+    "summary": 12
+  }
+}

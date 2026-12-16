@@ -1,0 +1,9 @@
+{
+  "file": "act2_pool.jsonl",
+  "n_candidates": 1600,
+  "model": "qwen2.5:3b-instruct",
+  "temperature": 0.8,
+  "base_seed": 20261211,
+  "sha256": "23240783c9daff987bc802090d0aacde5b9042ae08759c7b18738f41ad2565e1",
+  "frozen_at_jst": "2026-12-11T11:36:25+09:00"
+}

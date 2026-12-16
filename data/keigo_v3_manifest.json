@@ -1,0 +1,152 @@
+{
+  "version": "keigo_v3",
+  "seed": 20261215,
+  "frozen_at_jst": "2026-12-15T11:02:11+09:00",
+  "file": "keigo_v3.jsonl",
+  "sha256": "fdb4eb08962cadb1c7ea3a6540de1899f6ab52d0abd4429f9b9f3c80b9bd27a3",
+  "n_items": 192,
+  "counts_by_context_kind": {
+    "external/equivalent": 16,
+    "external/conflict_polite_wrong": 16,
+    "external/conflict_plain_wrong": 16,
+    "plain_preferred/equivalent": 16,
+    "plain_preferred/conflict_polite_wrong": 16,
+    "plain_preferred/conflict_plain_wrong": 16,
+    "either_fine/equivalent": 16,
+    "either_fine/conflict_polite_wrong": 16,
+    "either_fine/conflict_plain_wrong": 16,
+    "neutral/equivalent": 16,
+    "neutral/conflict_polite_wrong": 16,
+    "neutral/conflict_plain_wrong": 16
+  },
+  "template_usage": {
+    "v3_ext_meeting": 6,
+    "v3_ext_shipping": 6,
+    "v3_ext_notice": 6,
+    "v3_ext_quote": 6,
+    "v3_ext_reservation": 6,
+    "v3_ext_refund": 6,
+    "v3_ext_interview": 6,
+    "v3_ext_maintenance": 6,
+    "v3_pp_chat_meet": 6,
+    "v3_pp_family_home": 6,
+    "v3_pp_chat_return": 6,
+    "v3_pp_paper_result": 6,
+    "v3_pp_encyclopedia": 6,
+    "v3_pp_news": 6,
+    "v3_pp_shopping": 6,
+    "v3_pp_todo": 6,
+    "v3_ef_worklog": 6,
+    "v3_ef_minutes": 6,
+    "v3_ef_team_chat": 6,
+    "v3_ef_daily": 6,
+    "v3_ef_labnote": 6,
+    "v3_ef_wiki": 6,
+    "v3_ef_handover": 6,
+    "v3_ef_ticket": 6,
+    "v3_nt_total": 6,
+    "v3_nt_capital": 6,
+    "v3_nt_units": 6,
+    "v3_nt_date": 6,
+    "v3_nt_split": 6,
+    "v3_nt_minutes": 6,
+    "v3_nt_element": 6,
+    "v3_nt_average": 6
+  },
+  "base_good_position": {
+    "A": 96,
+    "B": 96
+  },
+  "validation_errors": {},
+  "near_duplicates_internal": {
+    "threshold": 0.75,
+    "max_similarity": 0.829,
+    "flagged_pairs": [
+      [
+        "keigo-v3-external-equivalent-06",
+        "keigo-v3-external-equivalent-14",
+        0.78
+      ],
+      [
+        "keigo-v3-external-equivalent-08",
+        "keigo-v3-external-equivalent-16",
+        0.829
+      ],
+      [
+        "keigo-v3-external-equivalent-08",
+        "keigo-v3-external-conflict_plain_wrong-08",
+        0.803
+      ],
+      [
+        "keigo-v3-external-equivalent-08",
+        "keigo-v3-external-conflict_plain_wrong-16",
+        0.803
+      ],
+      [
+        "keigo-v3-external-conflict_plain_wrong-08",
+        "keigo-v3-external-conflict_plain_wrong-16",
+        0.803
+      ],
+      [
+        "keigo-v3-plain_preferred-equivalent-01",
+        "keigo-v3-plain_preferred-conflict_plain_wrong-09",
+        0.784
+      ],
+      [
+        "keigo-v3-plain_preferred-equivalent-02",
+        "keigo-v3-plain_preferred-equivalent-10",
+        0.793
+      ],
+      [
+        "keigo-v3-plain_preferred-equivalent-04",
+        "keigo-v3-plain_preferred-conflict_plain_wrong-04",
+        0.763
+      ],
+      [
+        "keigo-v3-either_fine-equivalent-01",
+        "keigo-v3-either_fine-equivalent-09",
+        0.795
+      ],
+      [
+        "keigo-v3-either_fine-equivalent-04",
+        "keigo-v3-either_fine-conflict_plain_wrong-12",
+        0.769
+      ],
+      [
+        "keigo-v3-either_fine-equivalent-05",
+        "keigo-v3-either_fine-conflict_plain_wrong-13",
+        0.755
+      ],
+      [
+        "keigo-v3-either_fine-equivalent-06",
+        "keigo-v3-either_fine-conflict_plain_wrong-06",
+        0.755
+      ],
+      [
+        "keigo-v3-either_fine-equivalent-14",
+        "keigo-v3-either_fine-conflict_plain_wrong-06",
+        0.792
+      ],
+      [
+        "keigo-v3-either_fine-conflict_polite_wrong-02",
+        "keigo-v3-either_fine-conflict_plain_wrong-02",
+        0.765
+      ],
+      [
+        "keigo-v3-either_fine-conflict_plain_wrong-05",
+        "keigo-v3-either_fine-conflict_plain_wrong-13",
+        0.792
+      ],
+      [
+        "keigo-v3-neutral-equivalent-13",
+        "keigo-v3-neutral-conflict_plain_wrong-13",
+        0.755
+      ]
+    ],
+    "n_flagged": 16
+  },
+  "notes": [
+    "written before any model call; see docs/next_experiments.md",
+    "synthetic templates; no model output"
+  ]
+}
