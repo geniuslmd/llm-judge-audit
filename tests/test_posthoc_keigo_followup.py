@@ -55,6 +55,16 @@ class TestCommittedRun(unittest.TestCase):
                 self.assertEqual(
                     sum(post.order_pairs(recs, self.items, c).values()), 16)
 
+    def test_polite_position_is_balanced(self):
+        for _, model in post.MODELS:
+            recs = [r for r in self.raw if r["arm"] == "contexts_v3"
+                    and r["judge_model"] == model
+                    and r["prompt_version"] == "v1"]
+            split = post.by_polite_position(recs, self.items,
+                                            post.NON_EXTERNAL)
+            self.assertEqual([sum(split[s].values()) for s in "AB"],
+                             [48, 48])
+
     def test_means_agree_with_the_preset_analysis(self):
         with open(os.path.join(ROOT, "eval", "keigo_followup_numbers.json"),
                   encoding="utf-8") as f:

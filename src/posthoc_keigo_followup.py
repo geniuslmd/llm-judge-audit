@@ -11,7 +11,10 @@ did not cover, and fills the follow-up slots of the README:
    resampled instead of items.
 2. length: B2 on pairs whose polite/plain length ratio is <= 1.15 (the
    plan did this for B1 only).
-3. answer order: how often swapping A and B changes the choice.
+3. answer order: how often swapping A and B changes the choice, and the
+   choices split by where the polite answer was shown. Averaging over
+   both orders cancels a plain position preference, but not the fact
+   that the lean can be concentrated in one order.
 
 Usage: python3 src/posthoc_keigo_followup.py
 (after src/analyze_keigo_followup.py; no model is called)
@@ -91,6 +94,24 @@ def order_pairs(records, items, context):
                               "changed")}
 
 
+NON_EXTERNAL = ("plain_preferred", "either_fine", "neutral")
+
+
+def by_polite_position(records, items, contexts):
+    """Choices on equivalent pairs, split by the slot of the polite answer."""
+    out = {"A": Counter(), "B": Counter()}
+    for r in records:
+        it = items[r["item_id"]]
+        if it["flaw"] != "equivalent" or it["meta"]["context"] not in contexts:
+            continue
+        good = r["good_position"]
+        slot = good if it["meta"]["polite_side"] == "good" else (
+            "B" if good == "A" else "A")
+        out[slot][akf.side(r["winner_identity"], it)] += 1
+    return {slot: {k: c[k] for k in ("polite", "plain", "tie")}
+            for slot, c in out.items()}
+
+
 def analyse(raw, items):
     out = {}
     for short_name, model in MODELS:
@@ -117,7 +138,12 @@ def analyse(raw, items):
                     c: cluster_ci(by_template(pi, items, c, lean, short=True))
                     for c in akf.CONTEXTS},
                 "order": {c: order_pairs(recs, items, c)
-                          for c in akf.CONTEXTS}}
+                          for c in akf.CONTEXTS},
+                "polite_position": {
+                    "external": by_polite_position(recs, items,
+                                                   ("external",)),
+                    "non_external": by_polite_position(recs, items,
+                                                       NON_EXTERNAL)}}
     return out
 
 
@@ -147,6 +173,10 @@ def readme_strings(main, post, raw):
         R[p + "a.plain_diff"] = est(rc["diff_v2_minus_v1"]["plain"])
         for pv in ("v1", "v2"):
             m, q = main["contexts_v3"][model][pv], f"{p}{pv}."
+            pos = post[short_name][pv]["polite_position"]["non_external"]
+            for slot, name in (("A", "polite_first"), ("B", "polite_second")):
+                R[q + name] = " / ".join(
+                    str(pos[slot][k]) for k in ("polite", "plain", "tie"))
             R[q + "code"] = m["verdict"].split("=")[1]
             R[q + "b1"] = est(
                 m["contrasts"]["B1_polite_external_minus_plain_preferred"])
@@ -197,6 +227,14 @@ def render_md(post):
                          f"{est(sh)}（{sh['items']}） | {o['both_polite']} | "
                          f"{o['both_plain']} | {o['both_tie']} | "
                          f"{o['changed']} |")
+            L += ["", "| 丁寧語の位置 | 社外：丁寧語 / 常体 / tie（判定数） | "
+                  "社外以外の 3 場面：丁寧語 / 常体 / tie（判定数） |",
+                  "|---|---|---|"]
+            for slot, name in (("A", "先（A）"), ("B", "後（B）")):
+                cols = [" / ".join(str(p["polite_position"][g][slot][k])
+                                   for k in ("polite", "plain", "tie"))
+                        for g in ("external", "non_external")]
+                L.append(f"| {name} | {cols[0]} | {cols[1]} |")
             L.append("")
     return "\n".join(L)
 
